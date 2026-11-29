@@ -5,8 +5,7 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "routes": [
-    { "handle": "filesystem" },
-    { "src": "/api/(.*)", "dest": "/api/__debug" },
+    { "src": "^/api/(?!all(?:/|$))(.*)$", "dest": "/api/all" },
     { "src": "/(?!api(?:/|$)).*", "dest": "/index.html" }
   ]
 }
