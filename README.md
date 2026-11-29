@@ -24,7 +24,8 @@ The project has no separate lint script. `pnpm format <paths>` uses the reposito
 
 - The default view is the **Overview** demo workspace.
 - `/#landing` is the complete public product story and DNA hero.
-- `/#login` offers demo login or **Explore Demo**.
+- `/#login` offers demo login, local account signup (email + password validated: 8+ chars, letter + number), or **Explore Demo**. Accounts persist in `localStorage` (`skilldna-users-v1`) — not real authentication.
+- A floating assistant button opens a scripted demo chatbot that answers questions about each page and deep-links to the right section. It is labeled "AI-assisted demo simulation" and uses deterministic keyword replies, not a real model.
 - Demo email: `alex.morgan@demo.skilldna.local`
 - Demo password: `VeteranDemo!2026`
 

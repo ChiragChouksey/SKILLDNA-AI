@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,6 +15,14 @@ import {
   Target,
 } from "lucide-react";
 import { careers, initialState } from "../data";
+import {
+  createUser,
+  DEMO_ACCOUNT,
+  findUser,
+  validateEmail,
+  validateName,
+  validatePassword,
+} from "../auth";
 import { useStore, go } from "../store";
 import { Button, DemoNotice, DNA, Logo, Progress, SkillGraph, Tag } from "../components";
 
@@ -302,11 +310,47 @@ export function Landing() {
   );
 }
 export function Login() {
-  const { toast } = useStore();
+  const { toast, update } = useStore();
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("alex.morgan@demo.skilldna.local"),
     [password, setPassword] = useState(""),
-    [show, setShow] = useState(false),
+    [confirm, setConfirm] = useState("");
+  const [show, setShow] = useState(false),
     [error, setError] = useState("");
+  const switchMode = (m: "login" | "signup") => {
+    setMode(m);
+    setError("");
+    setPassword("");
+    setConfirm("");
+    if (m === "login") setEmail("alex.morgan@demo.skilldna.local");
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (mode === "signup") {
+      const err =
+        validateName(name) ||
+        validateEmail(email) ||
+        validatePassword(password) ||
+        (password !== confirm ? "Passwords do not match." : null) ||
+        createUser(name, email, password);
+      if (err) {
+        setError(err);
+        return;
+      }
+      update({ profile: { ...initialState.profile, name: name.trim(), email: email.trim().toLowerCase() } });
+      enterDemo();
+      toast(`Welcome, ${name.trim().split(" ")[0]}. Your demo account is ready.`);
+      return;
+    }
+    const user = findUser(email);
+    if (user && user.password === password) {
+      if (user.email !== DEMO_ACCOUNT.email)
+        update({ profile: { ...initialState.profile, name: user.name, email: user.email } });
+      enterDemo();
+      toast(`Welcome back, ${user.name.split(" ")[0]}. You're in a local demo session.`);
+    } else setError("Incorrect email or password. Try the demo credentials below, or create an account.");
+  };
   return (
     <div className="login-page">
       <section className="login-story">
@@ -331,35 +375,60 @@ export function Login() {
           Back to SkillDNA
         </a>
         <div>
-          <Tag>Frontend-only demo</Tag>
-          <h2>Welcome to your next chapter.</h2>
-          <p>A space to discover, explore, and move forward.</p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (email === "alex.morgan@demo.skilldna.local" && password === "VeteranDemo!2026") {
-                enterDemo();
-                toast("Welcome, Alex. You’re in a local demo session.");
-              } else
-                setError("Use the demo email and password shown below, or choose Explore Demo.");
-            }}
-          >
+          <Tag>{mode === "login" ? "Frontend-only demo" : "Create a demo account"}</Tag>
+          <h2>{mode === "login" ? "Welcome to your next chapter." : "Start your next chapter."}</h2>
+          <p>
+            {mode === "login"
+              ? "A space to discover, explore, and move forward."
+              : "Accounts are stored only in this browser — no real signup or email is sent."}
+          </p>
+          <div className="auth-tabs">
+            <button
+              className={mode === "login" ? "active" : ""}
+              onClick={() => switchMode("login")}
+            >
+              Log in
+            </button>
+            <button
+              className={mode === "signup" ? "active" : ""}
+              onClick={() => switchMode("signup")}
+            >
+              Create account
+            </button>
+          </div>
+          <form onSubmit={submit}>
+            {mode === "signup" && (
+              <label>
+                Full name{" "}
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+            )}
             <label>
-              Demo email
+              {mode === "login" ? "Demo email" : "Email"}{" "}
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder={mode === "signup" ? "you@example.com" : undefined}
+                autoComplete="email"
                 required
               />
             </label>
             <label>
-              Demo password
+              {mode === "login" ? "Demo password" : "Password"}{" "}
               <div className="password-field">
                 <input
                   type={show ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder={mode === "signup" ? "Min. 8 characters, letter + number" : undefined}
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
                   required
                 />
                 <button
@@ -372,29 +441,57 @@ export function Login() {
                 </button>
               </div>
             </label>
+            {mode === "signup" && (
+              <label>
+                Confirm password{" "}
+                <input
+                  type={show ? "text" : "password"}
+                  value={confirm}
+                  onChange={(e) => setConfirm(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+              </label>
+            )}
+            {mode === "signup" && (
+              <p className="caption">
+                Min. 8 characters with at least one letter and one number.
+              </p>
+            )}
             {error && (
               <p className="form-error" role="alert">
                 {error}
               </p>
             )}
             <Button type="submit">
-              Enter demo workspace <ArrowRight size={16} />
+              {mode === "login" ? "Enter demo workspace" : "Create account & enter"}{" "}
+              <ArrowRight size={16} />
             </Button>
           </form>
-          <div className="or-divider">OR</div>
-          <Button variant="secondary" onClick={enterDemo}>
+          {mode === "login" && (
+            <>
+              <div className="or-divider">OR</div>
+              <div className="demo-credentials">
+                <strong>Demo account</strong>
+                <span>{DEMO_ACCOUNT.email}</span>
+                <code>{DEMO_ACCOUNT.password}</code>
+              </div>
+            </>
+          )}
+          <Button
+            variant="ghost"
+            className="explore-demo-btn"
+            onClick={enterDemo}
+          >
             Explore Demo—no login needed <ArrowUpRight size={15} />
           </Button>
-          <div className="demo-credentials">
-            <strong>Your demo credentials</strong>
-            <span>alex.morgan@demo.skilldna.local</span>
-            <code>VeteranDemo!2026</code>
-            <p>Not real authentication. Please don’t use a personal password.</p>
+          <div className="caption centered">
+            <ShieldCheck size={13} /> Local demo session. No real account service.
           </div>
         </div>
         <span className="caption">
           <ShieldCheck size={14} />
-          Local demo session. No account is created.
+          Local demo only — credentials are stored in this browser, never sent anywhere.
         </span>
       </section>
     </div>

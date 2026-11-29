@@ -30,6 +30,7 @@ import {
 import { StoreProvider, go, useStore } from "./store";
 import { approvedSkills, careers } from "./data";
 import { Button, Logo, Modal, Toast } from "./components";
+import { Chatbot } from "./components/Chatbot";
 const Overview = lazy(() => import("./pages/Overview"));
 const CareerDetail = lazy(() =>
   import("./pages/Careers").then((m) => ({ default: m.CareerDetail })),
@@ -381,6 +382,7 @@ function Workspace() {
         </main>
       </div>
       <Toast />
+      <Chatbot />
       {search && (
         <Modal title="Find your next step." onClose={() => setSearch(false)}>
           <label className="search-field modal-search">
