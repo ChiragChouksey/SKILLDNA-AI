@@ -1,0 +1,10 @@
+{
+  "description": "Helps military veterans translate their service experience into civilian skills, explore career matches, identify skill gaps, and plan their next career move.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
