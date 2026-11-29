@@ -6,6 +6,6 @@
   "installCommand": "npm install",
   "routes": [
     { "src": "^/api/(?!all(?:/|$))(.*)$", "dest": "/api/all" },
-    { "src": "/(?!api(?:/|$)).*", "dest": "/index.html" }
+    { "src": "^/(?!api(?:/|$)|assets(?:/|$))(?!.*\\.[a-zA-Z0-9]+$).*$", "dest": "/index.html" }
   ]
 }
