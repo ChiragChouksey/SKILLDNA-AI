@@ -1,0 +1,522 @@
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  Compass,
+  Dna,
+  FileText,
+  GraduationCap,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Users,
+} from 'lucide-react';
+import { PublicHeader } from '@/components/layout/PublicHeader';
+import { PublicFooter } from '@/components/layout/PublicFooter';
+import { HeroSkillMap } from '@/components/landing/HeroSkillMap';
+import { DnaHelix } from '@/components/landing/DnaHelix';
+
+const HOW_IT_WORKS = [
+  {
+    step: '01',
+    title: 'Share your experience',
+    description:
+      'Describe your responsibilities in non-sensitive, everyday language. No classified or operational details required.',
+  },
+  {
+    step: '02',
+    title: 'Review your skill map',
+    description:
+      'The SkillDNA engine proposes civilian competencies with evidence. You approve, edit or reject every one.',
+  },
+  {
+    step: '03',
+    title: 'Explore career paths',
+    description:
+      'Compare suggested job families, understand the gaps, and build a focused learning plan.',
+  },
+  {
+    step: '04',
+    title: 'Build your next chapter',
+    description:
+      'Generate a resume from verified strengths and connect with mentors and transition opportunities.',
+  },
+];
+
+const FEATURES = [
+  {
+    icon: Sparkles,
+    title: 'Structured experience intake',
+    desc: 'Turn a plain-language summary of your service into an organized, reviewable professional profile.',
+  },
+  {
+    icon: Dna,
+    title: 'Explainable SkillDNA',
+    desc: 'Each competency includes the supporting experience, a confidence estimate, and a civilian equivalent.',
+  },
+  {
+    icon: Compass,
+    title: 'Career intelligence',
+    desc: 'Compare civilian job families against your verified strengths — never presented as guaranteed vacancies.',
+  },
+  {
+    icon: Target,
+    title: 'Skill gap analysis',
+    desc: 'Separate skills you already have from the ones worth developing, with optional qualifications clearly marked.',
+  },
+  {
+    icon: FileText,
+    title: 'Civilian resume builder',
+    desc: 'Draft, edit, save, and export a clean resume built only from information you have verified.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Personal learning roadmap',
+    desc: 'Track objectives, activities, estimated durations, notes, and completion milestones in one place.',
+  },
+  {
+    icon: Users,
+    title: 'Mentorship discovery',
+    desc: 'Find mentors by domain expertise and send structured requests with clear goals and topics.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Opportunity discovery',
+    desc: 'Explore training, apprenticeships, certifications, and employment pathways with save and report controls.',
+  },
+];
+
+const TRUST_POINTS = [
+  {
+    icon: ShieldCheck,
+    title: 'Privacy-first by design',
+    desc: 'Sensitive-term guardrails and data minimization keep classified or operational details out of the platform.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Human verification at every step',
+    desc: 'Nothing enters your resume or career profile until you review and approve it.',
+  },
+  {
+    icon: Lock,
+    title: 'Your data stays yours',
+    desc: 'Export your full profile as JSON, manage privacy settings, and request account deletion at any time.',
+  },
+];
+
+export function LandingPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [hash]);
+
+  const scrollToHowItWorks = () => {
+    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+      <PublicHeader />
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section
+          className="border-b relative overflow-hidden"
+          style={{
+            borderColor: 'var(--border-color)',
+            background:
+              'radial-gradient(1100px 480px at 85% -10%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 60%), var(--bg-primary)',
+          }}
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="max-w-xl">
+              <div
+                className="inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" style={{ color: 'var(--accent-secondary)' }} />
+                PS 08 — SecondMission
+              </div>
+
+              <h1 className="mt-5 font-display text-3xl sm:text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)]">
+                Your service built real skills.{' '}
+                <span style={{ color: 'var(--accent-primary)' }}>
+                  Let&apos;s translate them into your next career.
+                </span>
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
+                SkillDNA AI helps veterans turn non-sensitive military experience into verified civilian
+                competencies, realistic career pathways, and a resume you can stand behind.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link to="/register" className="btn-primary px-5 py-3 text-[15px]">
+                  Get started
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={scrollToHowItWorks}
+                  className="btn-secondary px-5 py-3 text-[15px]"
+                >
+                  See how it works
+                </button>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs text-[var(--text-muted)]">
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--success)' }} />
+                  Non-sensitive inputs only
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--success)' }} />
+                  Explainable mapping
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--success)' }} />
+                  You approve every claim
+                </span>
+              </div>
+            </div>
+
+            <div className="w-full max-w-xl mx-auto lg:max-w-none space-y-4">
+              {/* DNA helix visual */}
+              <div
+                className="rounded-xl overflow-hidden"
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-color)',
+                  boxShadow: 'var(--shadow-md)',
+                }}
+              >
+                <div
+                  className="flex items-center justify-between px-5 py-3"
+                  style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)' }}
+                >
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="w-7 h-7 rounded-md flex items-center justify-center"
+                      style={{ background: 'var(--accent-primary)' }}
+                    >
+                      <Dna className="w-4 h-4 text-white" />
+                    </div>
+                    <p className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      SkillDNA helix
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                    Experience → Opportunity
+                  </span>
+                </div>
+                <div className="p-4 sm:p-6" style={{ height: 230 }}>
+                  <DnaHelix className="w-full h-full" />
+                </div>
+              </div>
+
+              <HeroSkillMap />
+            </div>
+          </div>
+
+          {/* Illustrative metrics */}
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div
+              className="grid grid-cols-2 md:grid-cols-4 border-t"
+              style={{ borderColor: 'var(--border-color)' }}
+            >
+              {[
+                { value: '12 yrs', label: 'Experience mapped' },
+                { value: '7', label: 'Verified competencies' },
+                { value: '4', label: 'Suggested pathways' },
+                { value: '78%', label: 'Readiness estimate' },
+              ].map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className={`py-6 px-5 ${i !== 0 ? 'md:border-l' : ''}`}
+                  style={{ borderColor: 'var(--border-color)' }}
+                >
+                  <p className="font-display text-2xl font-bold text-[var(--text-primary)]">{stat.value}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="pb-5 text-[11px] text-[var(--text-muted)]">
+              Illustrative figures from the fictional demo veteran profile.
+            </p>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section id="how-it-works" className="py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                How it works
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                A clear path from service to a civilian career
+              </h2>
+              <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+                Four guided steps, with a human decision at the centre of each one.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {HOW_IT_WORKS.map((item) => (
+                <div key={item.step} className="glass-card p-6">
+                  <div
+                    className="w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold"
+                    style={{
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--accent-border)',
+                      color: 'var(--accent-primary)',
+                    }}
+                  >
+                    {item.step}
+                  </div>
+                  <h3 className="mt-4 font-display text-[15px] font-semibold text-[var(--text-primary)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section
+          id="features"
+          className="py-20 lg:py-24 border-y"
+          style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                  Platform
+                </p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                  One connected workflow for a confident transition
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Every capability is designed to reduce uncertainty — from the first experience
+                  summary to the final resume export.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {FEATURES.map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <div key={feat.title} className="glass-card p-6">
+                    <div
+                      className="w-10 h-10 rounded-lg flex items-center justify-center"
+                      style={{
+                        background: 'var(--bg-secondary)',
+                        border: '1px solid var(--border-color)',
+                        color: 'var(--accent-primary)',
+                      }}
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </div>
+                    <h3 className="mt-4 font-display text-[15px] font-semibold text-[var(--text-primary)]">
+                      {feat.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {feat.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* About / Trust */}
+        <section id="about" className="py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                Why it matters
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                Closing the translation gap between service and civilian work
+              </h2>
+              <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">
+                Veterans bring years of leadership, coordination, planning, and accountability. Civilian
+                job descriptions often use different language. SkillDNA AI bridges that gap with
+                transparent mapping, honest gap analysis, and user-verified resumes.
+              </p>
+
+              <div className="mt-8 space-y-5">
+                {TRUST_POINTS.map((point) => {
+                  const Icon = point.icon;
+                  return (
+                    <div key={point.title} className="flex items-start gap-3.5">
+                      <div
+                        className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                        style={{
+                          background: 'var(--bg-secondary)',
+                          border: '1px solid var(--border-color)',
+                          color: 'var(--accent-primary)',
+                        }}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--text-primary)]">{point.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{point.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="glass-card p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Verification preview
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-semibold text-[var(--text-primary)]">
+                      Logistics &amp; Supply Flow
+                    </h3>
+                  </div>
+                  <span
+                    className="inline-flex items-center rounded-md px-2 py-1 text-[10px] font-semibold"
+                    style={{
+                      background: 'var(--warning-soft)',
+                      border: '1px solid var(--warning-border)',
+                      color: 'var(--warning)',
+                    }}
+                  >
+                    Pending review
+                  </span>
+                </div>
+
+                <div
+                  className="mt-4 rounded-lg p-4 space-y-3"
+                  style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+                >
+                  <div>
+                    <p className="text-[11px] font-medium text-[var(--text-muted)]">Civilian equivalent</p>
+                    <p className="mt-0.5 text-sm font-medium text-[var(--text-primary)]">
+                      Supply Chain &amp; Logistics Coordination
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-[var(--text-muted)]">Supporting experience</p>
+                    <p className="mt-0.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                      Managed resources and coordinated multi-team operational readiness.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-[var(--text-muted)]">Confidence estimate</span>
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">84%</span>
+                  </div>
+                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-card)' }}>
+                    <div className="h-full rounded-full" style={{ width: '84%', background: 'var(--accent-primary)' }} />
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center gap-2">
+                  <button type="button" className="btn-primary text-xs px-3 py-2" disabled>
+                    Approve
+                  </button>
+                  <button type="button" className="btn-secondary text-xs px-3 py-2" disabled>
+                    Edit
+                  </button>
+                  <span className="ml-auto text-[10px] text-[var(--text-muted)]">
+                    Illustrative preview
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="glass-card p-5">
+                  <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                    Explainable by default
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                    Every suggested competency links back to the experience you provided.
+                  </p>
+                </div>
+                <div className="glass-card p-5">
+                  <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                    Zero fabrication
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                    Resumes never invent degrees, certifications, or employers.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="pb-20 lg:pb-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div
+              className="rounded-2xl px-8 py-12 sm:px-12 sm:py-14"
+              style={{ background: 'var(--accent-primary)', color: '#ffffff' }}
+            >
+              <div className="max-w-2xl">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+                  Your next mission starts with a clear map.
+                </h2>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.78)' }}>
+                  Create an account, or explore the fictional demo veteran profile to see the full
+                  workflow before you enter anything of your own.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    to="/register"
+                    className="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
+                    style={{ background: '#ffffff', color: '#1f3a5f' }}
+                  >
+                    Get started free
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
+                    style={{
+                      background: 'transparent',
+                      border: '1px solid rgba(255,255,255,0.45)',
+                      color: '#ffffff',
+                    }}
+                  >
+                    Sign in / try the demo
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <PublicFooter />
+    </div>
+  );
+}
