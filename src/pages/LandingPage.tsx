@@ -26,7 +26,7 @@ import { LazyVideo } from '@/components/common/LazyVideo';
 import { HeroSkillMap } from '@/components/landing/HeroSkillMap';
 import { DnaHelix } from '@/components/landing/DnaHelix';
 
-const CrystalChandelier3D = lazy(() => import('@/components/landing/CrystalChandelier3D'));
+const SkillUniverse3D = lazy(() => import('@/components/landing/SkillUniverse3D'));
 
 const HOW_IT_WORKS = [
   {
@@ -57,41 +57,49 @@ const HOW_IT_WORKS = [
 
 const FEATURES = [
   {
+    id: 'feature-intake',
     icon: Sparkles,
     title: 'Structured experience intake',
     desc: 'Turn a plain-language summary of your service into an organized, reviewable professional profile.',
   },
   {
+    id: 'feature-skilldna',
     icon: Dna,
     title: 'Explainable SkillDNA',
     desc: 'Each competency includes the supporting experience, a confidence estimate, and a civilian equivalent.',
   },
   {
+    id: 'feature-career-intel',
     icon: Compass,
     title: 'Career intelligence',
     desc: 'Compare civilian job families against your verified strengths — never presented as guaranteed vacancies.',
   },
   {
+    id: 'feature-skill-gap',
     icon: Target,
     title: 'Skill gap analysis',
     desc: 'Separate skills you already have from the ones worth developing, with optional qualifications clearly marked.',
   },
   {
+    id: 'feature-resume',
     icon: FileText,
     title: 'Civilian resume builder',
     desc: 'Draft, edit, save, and export a clean resume built only from information you have verified.',
   },
   {
+    id: 'feature-roadmap',
     icon: GraduationCap,
     title: 'Personal learning roadmap',
     desc: 'Track objectives, activities, estimated durations, notes, and completion milestones in one place.',
   },
   {
+    id: 'feature-mentorship',
     icon: Users,
     title: 'Mentorship discovery',
     desc: 'Find mentors by domain expertise and send structured requests with clear goals and topics.',
   },
   {
+    id: 'feature-opportunities',
     icon: Briefcase,
     title: 'Opportunity discovery',
     desc: 'Explore training, apprenticeships, certifications, and employment pathways with save and report controls.',
@@ -257,7 +265,7 @@ export function LandingPage() {
                     <DnaHelix className="w-full h-full" />
                   ) : (
                     <Suspense fallback={<DnaHelix className="w-full h-full" />}>
-                      <CrystalChandelier3D />
+                      <SkillUniverse3D />
                     </Suspense>
                   )}
                 </div>
@@ -412,7 +420,7 @@ export function LandingPage() {
                 const Icon = feat.icon;
                 return (
                   <Reveal key={feat.title} delay={(i % 4) * 70} className="h-full">
-                  <div className="glass-card p-6 h-full">
+                  <div id={feat.id} className="glass-card p-6 h-full scroll-mt-24">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
                       style={{
