@@ -176,7 +176,7 @@ export function LandingPage() {
           style={{
             borderColor: 'var(--border-color)',
             background:
-              'radial-gradient(1100px 480px at 85% -10%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 60%), var(--bg-primary)',
+              'radial-gradient(900px 420px at 88% -10%, color-mix(in srgb, var(--accent-primary) 14%, transparent), transparent 60%), radial-gradient(700px 380px at 8% 110%, color-mix(in srgb, var(--accent-secondary) 10%, transparent), transparent 60%), var(--bg-primary)',
           }}
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -949,7 +949,11 @@ export function LandingPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div
               className="rounded-2xl px-8 py-12 sm:px-12 sm:py-14"
-              style={{ background: 'var(--accent-primary)', color: '#ffffff' }}
+              style={{
+                background:
+                  'linear-gradient(115deg, #2b1f6e 0%, #4c2fb8 55%, #3a63d8 100%)',
+                color: '#ffffff',
+              }}
             >
               <div className="max-w-2xl">
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
@@ -963,7 +967,7 @@ export function LandingPage() {
                   <Link
                     to="/register"
                     className="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
-                    style={{ background: '#ffffff', color: '#172d35' }}
+                    style={{ background: '#ffffff', color: '#1c1738' }}
                   >
                     Get started free
                   </Link>

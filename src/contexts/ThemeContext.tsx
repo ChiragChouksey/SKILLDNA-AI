@@ -28,66 +28,66 @@ export interface AccentDefinition {
 export const ACCENT_COLORS: AccentDefinition[] = [
   {
     id: 'electric-blue',
-    label: 'Forest',
-    primary: '#52745c',
-    secondary: '#687a52',
-    primaryDark: '#8fae97',
-    secondaryDark: '#c5d68b',
-    glow: 'rgba(82,116,92,0.16)',
+    label: 'Electric Blue',
+    primary: '#3a63d8',
+    secondary: '#8b5cf6',
+    primaryDark: '#7ea4ff',
+    secondaryDark: '#b79cff',
+    glow: 'rgba(58,99,216,0.18)',
   },
   {
     id: 'royal-purple',
-    label: 'Indigo',
-    primary: '#3f3f72',
-    secondary: '#5b6fa8',
-    primaryDark: '#7c7cc0',
-    secondaryDark: '#93a6d8',
-    glow: 'rgba(63,63,114,0.16)',
+    label: 'Royal Purple',
+    primary: '#6d28d9',
+    secondary: '#a855f7',
+    primaryDark: '#a78bfa',
+    secondaryDark: '#c4b5fd',
+    glow: 'rgba(109,40,217,0.18)',
   },
   {
     id: 'teal',
     label: 'Teal',
-    primary: '#145e58',
-    secondary: '#2a7a73',
-    primaryDark: '#4fa69d',
-    secondaryDark: '#6bc0b7',
-    glow: 'rgba(20,94,88,0.16)',
+    primary: '#0f766e',
+    secondary: '#14b8a6',
+    primaryDark: '#2dd4bf',
+    secondaryDark: '#5eead4',
+    glow: 'rgba(15,118,110,0.18)',
   },
   {
     id: 'emerald',
-    label: 'Forest',
-    primary: '#23603d',
-    secondary: '#2f7d4f',
-    primaryDark: '#5faf7e',
-    secondaryDark: '#7ac99a',
-    glow: 'rgba(35,96,61,0.16)',
+    label: 'Emerald',
+    primary: '#047857',
+    secondary: '#10b981',
+    primaryDark: '#34d399',
+    secondaryDark: '#6ee7b7',
+    glow: 'rgba(4,120,87,0.18)',
   },
   {
     id: 'rose',
-    label: 'Burgundy',
-    primary: '#7a2e3a',
-    secondary: '#9b4a57',
-    primaryDark: '#c07c88',
-    secondaryDark: '#d69aa4',
-    glow: 'rgba(122,46,58,0.16)',
+    label: 'Rose',
+    primary: '#be123c',
+    secondary: '#f43f5e',
+    primaryDark: '#fb7185',
+    secondaryDark: '#fda4af',
+    glow: 'rgba(190,18,60,0.18)',
   },
   {
     id: 'amber',
-    label: 'Lime',
-    primary: '#7c8f4e',
-    secondary: '#a3b47a',
-    primaryDark: '#c5d68b',
-    secondaryDark: '#dce8b0',
-    glow: 'rgba(124,143,78,0.16)',
+    label: 'Amber',
+    primary: '#b45309',
+    secondary: '#f59e0b',
+    primaryDark: '#fbbf24',
+    secondaryDark: '#fcd34d',
+    glow: 'rgba(180,83,9,0.18)',
   },
   {
     id: 'crimson',
-    label: 'Slate',
-    primary: '#38465a',
-    secondary: '#55657c',
-    primaryDark: '#8a9bb2',
-    secondaryDark: '#a5b4c8',
-    glow: 'rgba(56,70,90,0.16)',
+    label: 'Crimson',
+    primary: '#991b1b',
+    secondary: '#dc2626',
+    primaryDark: '#f87171',
+    secondaryDark: '#fca5a5',
+    glow: 'rgba(153,27,27,0.18)',
   },
 ];
 
@@ -104,7 +104,7 @@ interface ThemeContextValue extends ThemeState {
   currentAccent: AccentDefinition;
 }
 
-const DEFAULT_THEME: ThemeState = { mode: 'light', accent: 'electric-blue' };
+const DEFAULT_THEME: ThemeState = { mode: 'dark', accent: 'electric-blue' };
 const STORAGE_KEY = 'skilldna_theme_v1';
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -166,36 +166,38 @@ function applyThemeToDOM(state: ThemeState): 'dark' | 'light' {
     `color-mix(in srgb, ${primary} ${isDark ? 38 : 28}%, transparent)`
   );
   root.style.setProperty('--focus-ring', `color-mix(in srgb, ${primary} 28%, transparent)`);
-  root.style.setProperty('--accent-lime', isDark ? '#d4e2a8' : '#c5d68b');
+  root.style.setProperty('--accent-lime', isDark ? '#9fd0ff' : '#6ea8ff');
 
   if (isDark) {
-    root.style.setProperty('--bg-primary', '#141a18');
-    root.style.setProperty('--bg-secondary', '#1a2320');
-    root.style.setProperty('--bg-card', '#1f2a27');
-    root.style.setProperty('--bg-elevated', '#243330');
-    root.style.setProperty('--bg-hover', '#27332e');
-    root.style.setProperty('--bg-hover-strong', '#2f3d37');
-    root.style.setProperty('--border-color', '#2c3833');
-    root.style.setProperty('--border-strong', '#3a4a43');
-    root.style.setProperty('--text-primary', '#ece9dd');
-    root.style.setProperty('--text-secondary', '#bcc5bd');
-    root.style.setProperty('--text-muted', '#8b978f');
-    root.style.setProperty('--scrollbar-track', '#141a18');
-    root.style.setProperty('--scrollbar-thumb', '#3a4a43');
+    // Midnight purple — deep violet-charcoal surfaces
+    root.style.setProperty('--bg-primary', '#0e0a1f');
+    root.style.setProperty('--bg-secondary', '#151029');
+    root.style.setProperty('--bg-card', '#1a1436');
+    root.style.setProperty('--bg-elevated', '#221a4a');
+    root.style.setProperty('--bg-hover', '#282056');
+    root.style.setProperty('--bg-hover-strong', '#332a66');
+    root.style.setProperty('--border-color', '#2d2654');
+    root.style.setProperty('--border-strong', '#463a7d');
+    root.style.setProperty('--text-primary', '#efecfb');
+    root.style.setProperty('--text-secondary', '#c2bce8');
+    root.style.setProperty('--text-muted', '#948dbd');
+    root.style.setProperty('--scrollbar-track', '#0e0a1f');
+    root.style.setProperty('--scrollbar-thumb', '#463a7d');
   } else {
-    root.style.setProperty('--bg-primary', '#f5f3ed');
-    root.style.setProperty('--bg-secondary', '#ebe8de');
+    // Light — cool lavender-white with violet-tinted neutrals
+    root.style.setProperty('--bg-primary', '#f4f3fa');
+    root.style.setProperty('--bg-secondary', '#eae8f4');
     root.style.setProperty('--bg-card', '#ffffff');
     root.style.setProperty('--bg-elevated', '#ffffff');
-    root.style.setProperty('--bg-hover', '#e8e5da');
-    root.style.setProperty('--bg-hover-strong', '#dcd8c9');
-    root.style.setProperty('--border-color', '#d9d5c9');
-    root.style.setProperty('--border-strong', '#c4bfae');
-    root.style.setProperty('--text-primary', '#172d35');
-    root.style.setProperty('--text-secondary', '#3a5450');
-    root.style.setProperty('--text-muted', '#67746d');
-    root.style.setProperty('--scrollbar-track', '#ebe8de');
-    root.style.setProperty('--scrollbar-thumb', '#c0bca8');
+    root.style.setProperty('--bg-hover', '#e5e2f1');
+    root.style.setProperty('--bg-hover-strong', '#d8d4ea');
+    root.style.setProperty('--border-color', '#d9d5ea');
+    root.style.setProperty('--border-strong', '#c3bde0');
+    root.style.setProperty('--text-primary', '#1c1738');
+    root.style.setProperty('--text-secondary', '#463f6d');
+    root.style.setProperty('--text-muted', '#716a95');
+    root.style.setProperty('--scrollbar-track', '#eae8f4');
+    root.style.setProperty('--scrollbar-thumb', '#c3bde0');
   }
 
   return resolved;

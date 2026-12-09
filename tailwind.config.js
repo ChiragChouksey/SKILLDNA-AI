@@ -5,23 +5,23 @@ export default {
     extend: {
       colors: {
         navy: {
-          950: '#0f1b21',
-          900: '#14242b',
-          800: '#1d3039',
-          700: '#27424c',
+          950: '#0e0a1f',
+          900: '#151029',
+          800: '#1a1436',
+          700: '#221a4a',
         },
         brand: {
-          blue: '#172d35',
-          cyan: '#52745c',
-          purple: '#687a52',
-          success: '#2f7d4f',
-          sand: '#c5d68b',
-          emerald: '#78947c',
-          ivory: '#f5f3ed',
+          blue: '#3a63d8',
+          cyan: '#7ea4ff',
+          purple: '#8b5cf6',
+          success: '#10b981',
+          sand: '#9fd0ff',
+          emerald: '#34d399',
+          ivory: '#efecfb',
         },
         slate: {
-          text: '#1b2430',
-          muted: '#6a7686',
+          text: '#1c1738',
+          muted: '#716a95',
         },
       },
       fontFamily: {

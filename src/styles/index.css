@@ -4,32 +4,32 @@
 
 /* =========================================================
    SkillDNA AI — Premium design system
-   Light: deep charcoal, midnight navy, forest green & soft lime
-   Dark: deep charcoal-navy with readable neutral text
+   Dark: midnight purple with electric-blue & violet accents
+   Light: cool lavender-white with violet-tinted neutrals
    ========================================================= */
 
 :root {
-  /* Surfaces — warm ivory & soft beige */
-  --bg-primary: #f5f3ed;
-  --bg-secondary: #ebe8de;
+  /* Surfaces — cool lavender-white */
+  --bg-primary: #f4f3fa;
+  --bg-secondary: #eae8f4;
   --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-hover: #e8e5da;
-  --bg-hover-strong: #dcd8c9;
+  --bg-hover: #e5e2f1;
+  --bg-hover-strong: #d8d4ea;
 
-  /* Text — deep charcoal & midnight navy */
-  --text-primary: #172d35;
-  --text-secondary: #3a5450;
-  --text-muted: #67746d;
+  /* Text — deep violet-charcoal */
+  --text-primary: #1c1738;
+  --text-secondary: #463f6d;
+  --text-muted: #716a95;
 
-  /* Borders — natural grey */
-  --border-color: #d9d5c9;
-  --border-strong: #c4bfae;
+  /* Borders — soft violet-grey */
+  --border-color: #d9d5ea;
+  --border-strong: #c3bde0;
 
-  /* Accent — forest green with muted lime-olive secondary */
-  --accent-primary: #52745c;
-  --accent-secondary: #687a52;
-  --accent-lime: #c5d68b;
+  /* Accent — electric blue with violet secondary */
+  --accent-primary: #3a63d8;
+  --accent-secondary: #8b5cf6;
+  --accent-lime: #6ea8ff;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 9%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 28%, transparent);
@@ -52,28 +52,29 @@
   --shadow-lg: 0 18px 40px -16px rgba(20, 29, 42, 0.18);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 26%, transparent);
 
-  --scrollbar-track: #ebe8de;
-  --scrollbar-thumb: #c0bca8;
+  --scrollbar-track: #eae8f4;
+  --scrollbar-thumb: #c3bde0;
 }
 
 .dark {
-  --bg-primary: #141a18;
-  --bg-secondary: #1a2320;
-  --bg-card: #1f2a27;
-  --bg-elevated: #243330;
-  --bg-hover: #27332e;
-  --bg-hover-strong: #2f3d37;
+  /* Surfaces — midnight purple */
+  --bg-primary: #0e0a1f;
+  --bg-secondary: #151029;
+  --bg-card: #1a1436;
+  --bg-elevated: #221a4a;
+  --bg-hover: #282056;
+  --bg-hover-strong: #332a66;
 
-  --text-primary: #ece9dd;
-  --text-secondary: #bcc5bd;
-  --text-muted: #8b978f;
+  --text-primary: #efecfb;
+  --text-secondary: #c2bce8;
+  --text-muted: #948dbd;
 
-  --border-color: #2c3833;
-  --border-strong: #3a4a43;
+  --border-color: #2d2654;
+  --border-strong: #463a7d;
 
-  --accent-primary: #8fae97;
-  --accent-secondary: #c5d68b;
-  --accent-lime: #d4e2a8;
+  --accent-primary: #7ea4ff;
+  --accent-secondary: #b79cff;
+  --accent-lime: #9fd0ff;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 24%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 38%, transparent);
@@ -93,8 +94,8 @@
   --shadow-lg: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 34%, transparent);
 
-  --scrollbar-track: #141a18;
-  --scrollbar-thumb: #3a4a43;
+  --scrollbar-track: #0e0a1f;
+  --scrollbar-thumb: #463a7d;
 }
 
 @layer base {
@@ -149,7 +150,9 @@
 @layer components {
   /* ===== SURFACES ===== */
   .glass-card {
-    background-color: var(--bg-card);
+    background-color: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
@@ -157,7 +160,9 @@
   }
 
   .glass-card-hover {
-    background-color: var(--bg-card);
+    background-color: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
@@ -208,6 +213,14 @@
   }
   .btn-primary:active:not(:disabled) {
     transform: translateY(1px);
+  }
+  /* Dark mode: accents are light tints — deepen the button fill for contrast */
+  .dark .btn-primary {
+    background-color: color-mix(in srgb, var(--accent-primary) 68%, #140f30);
+    border-color: color-mix(in srgb, var(--accent-primary) 55%, #140f30);
+  }
+  .dark .btn-primary:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--accent-primary) 58%, #140f30);
   }
 
   .btn-secondary {
@@ -310,11 +323,12 @@
 
   /* ===== AUTH ===== */
   .auth-brand-panel {
-    background-color: #172d35;
-    color: #f4f1e9;
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(94, 84, 255, 0.28), transparent 55%),
+      linear-gradient(160deg, #1c1440 0%, #120d2c 100%);
+    color: #efecfb;
   }
   .dark .auth-brand-panel {
-    background-color: #101a27;
     border-right: 1px solid var(--border-color);
   }
 }

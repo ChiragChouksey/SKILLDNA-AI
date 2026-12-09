@@ -17,9 +17,9 @@ import { DnaHelix } from '@/components/landing/DnaHelix';
 const SPHERE_R = 1.35;
 const GAP = 0.36;
 
-const GOLD = '#e8c98a';
-const LIME = '#d4e2a8';
-const MUTED_LINE = '#8b978f';
+const GOLD = '#8fb8ff';
+const LIME = '#b79cff';
+const MUTED_LINE = '#6f76a8';
 
 function cssVar(name: string, fallback: string): string {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -149,7 +149,7 @@ function PrismField({ upper }: { upper: boolean }) {
         >
           <octahedronGeometry args={[0.085, 0]} />
           <meshPhysicalMaterial
-            color="#eef5ef"
+            color="#eef2ff"
             transmission={0.82}
             thickness={0.5}
             roughness={0.12}
@@ -204,14 +204,14 @@ function Hemisphere({ upper }: { upper: boolean }) {
     >
       <mesh geometry={geometry}>
         <meshPhysicalMaterial
-          color="#e6efe9"
+          color="#e9edff"
           transmission={0.9}
           thickness={1.6}
           roughness={0.07}
           ior={1.45}
           clearcoat={1}
           clearcoatRoughness={0.08}
-          attenuationColor="#bcd8c6"
+          attenuationColor="#b9c8ff"
           attenuationDistance={2.8}
           envMapIntensity={1.15}
           specularIntensity={0.6}
@@ -220,7 +220,7 @@ function Hemisphere({ upper }: { upper: boolean }) {
       {/* Subtle facet definition */}
       <mesh geometry={geometry}>
         <meshBasicMaterial
-          color="#d7e6da"
+          color="#ccd6ff"
           wireframe
           transparent
           opacity={0.05}
@@ -256,7 +256,7 @@ function OrbitalRings() {
     });
   });
 
-  const goldColor = cssVar('--accent-secondary', '#c69a65');
+  const goldColor = cssVar('--accent-secondary', '#b79cff');
 
   return (
     <group>
@@ -271,7 +271,7 @@ function OrbitalRings() {
           <mesh>
             <torusGeometry args={[ring.radius, ring.tube, 12, 128]} />
             <meshStandardMaterial
-              color={i === 1 ? LIME : goldColor}
+              color={i === 0 ? GOLD : i === 1 ? LIME : goldColor}
               metalness={0.85}
               roughness={0.3}
               envMapIntensity={1.2}
@@ -479,14 +479,14 @@ function ChandelierScene() {
       <EnvironmentSetup />
 
       <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 6, 5]} intensity={0.9} color="#fff4e0" />
+      <directionalLight position={[4, 6, 5]} intensity={0.9} color="#eef2ff" />
       <directionalLight position={[-5, -2, -4]} intensity={0.3} color={accent} />
 
       {/* Warm golden core light in the equatorial gap */}
-      <pointLight position={[0, 0, 0]} intensity={5} distance={7} decay={2} color="#ffc98a" />
+      <pointLight position={[0, 0, 0]} intensity={5} distance={7} decay={2} color="#8fb8ff" />
       <mesh>
         <sphereGeometry args={[0.16, 20, 20]} />
-        <meshBasicMaterial color="#ffe3b0" />
+        <meshBasicMaterial color="#d6e6ff" />
       </mesh>
       <mesh>
         <sphereGeometry args={[0.3, 20, 20]} />
