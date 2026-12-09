@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '@/components/common/BrandLogo';
-import { Github, Globe, Linkedin, Mail } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 
 const footerLinkClass =
   'text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors';
@@ -27,8 +27,9 @@ export function PublicFooter() {
             </h4>
             <ul className="space-y-2.5">
               <li><Link to="/#how-it-works" className={footerLinkClass}>How it works</Link></li>
-              <li><Link to="/#features" className={footerLinkClass}>Capabilities</Link></li>
-              <li><Link to="/#about" className={footerLinkClass}>About</Link></li>
+              <li><Link to="/#features" className={footerLinkClass}>Features</Link></li>
+              <li><Link to="/#about" className={footerLinkClass}>About us</Link></li>
+              <li><Link to="/opportunities" className={footerLinkClass}>Career opportunities</Link></li>
               <li><Link to="/register" className={footerLinkClass}>Get started</Link></li>
             </ul>
           </div>
@@ -49,36 +50,33 @@ export function PublicFooter() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-3">
               Contact
             </h4>
-            <a
-              href="mailto:support@skilldna.example.org"
-              className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              support@skilldna.example.org
-            </a>
-            <div className="flex items-center gap-2 mt-4">
-              {[
-                { href: 'https://github.com', label: 'GitHub', Icon: Github },
-                { href: 'https://www.linkedin.com', label: 'LinkedIn', Icon: Linkedin },
-                { href: 'mailto:support@skilldna.example.org', label: 'Email support', Icon: Globe },
-              ].map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                  aria-label={label}
-                  className="p-2 rounded-lg transition-colors"
-                  style={{
-                    border: '1px solid var(--border-color)',
-                    color: 'var(--text-muted)',
-                    background: 'var(--bg-card)',
-                  }}
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+            <div className="space-y-2.5">
+              <a
+                href="mailto:chiragchouksey0809@gmail.com"
+                className="flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                chiragchouksey0809@gmail.com
+              </a>
+              <a
+                href="tel:+919665267463"
+                className="flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                <Phone className="w-4 h-4 shrink-0" />
+                +91 96652 67463
+              </a>
+              <p className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                <Clock className="w-4 h-4 shrink-0" />
+                Mon–Sat · 10 AM – 6 PM IST
+              </p>
+              <p className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                <MapPin className="w-4 h-4 shrink-0" />
+                Sunday closed
+              </p>
             </div>
+            <Link to="/contact" className={`${footerLinkClass} inline-block mt-4 font-medium`}>
+              Contact us →
+            </Link>
           </div>
         </div>
 

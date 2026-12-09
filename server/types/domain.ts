@@ -252,6 +252,26 @@ export interface ReportedContent {
   updatedAt: string;
 }
 
+export type ContactCategory =
+  | 'veteran'
+  | 'employer'
+  | 'training_provider'
+  | 'mentor'
+  | 'organization'
+  | 'general';
+
+export interface ContactSubmission {
+  id: string;
+  fullName: string;
+  email: string;
+  subject: string;
+  category: ContactCategory;
+  message: string;
+  status: 'new' | 'read' | 'replied' | 'archived';
+  notificationSent: boolean;
+  createdAt: string;
+}
+
 export interface AuditLog {
   id: string;
   actorId: string | null;

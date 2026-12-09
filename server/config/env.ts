@@ -33,4 +33,7 @@ export const env = {
     process.env.OTP_FROM_EMAIL?.trim() || 'SkillDNA AI <onboarding@resend.dev>',
   msg91AuthKey: process.env.MSG91_AUTHKEY?.trim() || '',
   msg91TemplateId: process.env.MSG91_TEMPLATE_ID?.trim() || '',
+  contactNotificationEmail:
+    process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || 'chiragchouksey0809@gmail.com',
+  contactFromEmail: process.env.CONTACT_FROM_EMAIL?.trim() || '',
 };

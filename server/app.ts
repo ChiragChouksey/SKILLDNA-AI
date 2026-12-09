@@ -7,6 +7,7 @@ import { adminRouter } from './routes/admin.js';
 import { aiRouter } from './routes/ai.js';
 import { authRouter } from './routes/auth.js';
 import { careersRouter } from './routes/careers.js';
+import { contactRouter } from './routes/contact.js';
 import { experienceRouter } from './routes/experience.js';
 import { mentorshipRouter } from './routes/mentorship.js';
 import { notificationsRouter } from './routes/notifications.js';
@@ -56,6 +57,7 @@ export function createApp() {
     });
   });
 
+  app.use('/api/contact', contactRouter);
   app.use('/api/auth', authRouter);
   app.use('/api', profileRouter);
   app.use('/api/experience', experienceRouter);

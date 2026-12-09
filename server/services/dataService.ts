@@ -4,6 +4,7 @@ import { getSupabaseAdmin, getSupabaseForUser } from '../config/supabase.js';
 import { demoStore } from './demoStore.js';
 import type {
   CareerMatch,
+  ContactSubmission,
   ExperienceRecord,
   LearningRoadmap,
   Mentor,
@@ -913,4 +914,59 @@ export function listMentorNetworks(): MentorNetwork[] {
       veteranSpecific: false,
     },
   ];
+}
+
+export async function createContactSubmission(input: {
+  fullName: string;
+  email: string;
+  subject: string;
+  category: ContactSubmission['category'];
+  message: string;
+}): Promise<ContactSubmission> {
+  const now = nowIso();
+  const submission: ContactSubmission = {
+    id: crypto.randomUUID(),
+    fullName: input.fullName,
+    email: input.email,
+    subject: input.subject,
+    category: input.category,
+    message: input.message,
+    status: 'new',
+    notificationSent: false,
+    createdAt: now,
+  };
+
+  if (env.isDemoMode) {
+    demoStore.contactSubmissions.set(submission.id, submission);
+    return submission;
+  }
+
+  const sb = getSupabaseAdmin();
+  if (!sb) throw new AppError(500, 'Database is not configured.', 'DB_CONFIG_ERROR');
+  const { error } = await sb.from('contact_submissions').insert({
+    id: submission.id,
+    full_name: submission.fullName,
+    email: submission.email,
+    subject: submission.subject,
+    category: submission.category,
+    message: submission.message,
+    status: submission.status,
+    notification_sent: submission.notificationSent,
+    created_at: submission.createdAt,
+  });
+  if (error) throw new AppError(500, 'Could not save your message. Please try again.', 'DB_ERROR');
+  return submission;
+}
+
+export async function markContactNotificationSent(id: string): Promise<void> {
+  if (env.isDemoMode) {
+    const existing = demoStore.contactSubmissions.get(id);
+    if (existing) {
+      demoStore.contactSubmissions.set(id, { ...existing, notificationSent: true });
+    }
+    return;
+  }
+  const sb = getSupabaseAdmin();
+  if (!sb) return;
+  await sb.from('contact_submissions').update({ notification_sent: true }).eq('id', id);
 }

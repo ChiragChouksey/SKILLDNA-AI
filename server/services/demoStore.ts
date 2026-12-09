@@ -4,6 +4,7 @@ import { env } from '../config/env.js';
 import type {
   AuditLog,
   CareerMatch,
+  ContactSubmission,
   ExperienceRecord,
   LearningRoadmap,
   Mentor,
@@ -70,6 +71,7 @@ class DemoStore {
   savedOpportunities = new Map<string, Set<string>>();
   notifications = new Map<string, NotificationItem>();
   reports = new Map<string, ReportedContent>();
+  contactSubmissions = new Map<string, ContactSubmission>();
   auditLogs: AuditLog[] = [];
   otpChallenges = new Map<string, OtpChallenge>();
   /** Explicitly logged-out demo tokens (server-side revocation). */
@@ -96,6 +98,7 @@ class DemoStore {
     this.savedOpportunities.clear();
     this.notifications.clear();
     this.reports.clear();
+    this.contactSubmissions.clear();
     this.auditLogs = [];
     this.otpChallenges.clear();
     this.revokedTokens.clear();

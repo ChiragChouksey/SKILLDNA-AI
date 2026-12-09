@@ -44,22 +44,34 @@ export function PublicHeader() {
                 onClick={() => scrollOrLink('how-it-works')}
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                How it works
+                How It Works
               </button>
               <button
                 type="button"
                 onClick={() => scrollOrLink('features')}
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                Platform
+                Features
               </button>
+              <Link
+                to="/opportunities"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                Career Opportunities
+              </Link>
               <button
                 type="button"
                 onClick={() => scrollOrLink('about')}
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                About
+                About Us
               </button>
+              <Link
+                to="/contact"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                Contact Us
+              </Link>
             </>
           ) : (
             <>
@@ -67,19 +79,31 @@ export function PublicHeader() {
                 to="/#how-it-works"
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                How it works
+                How It Works
               </Link>
               <Link
                 to="/#features"
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                Platform
+                Features
+              </Link>
+              <Link
+                to="/opportunities"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                Career Opportunities
               </Link>
               <Link
                 to="/#about"
                 className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                About
+                About Us
+              </Link>
+              <Link
+                to="/contact"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                Contact Us
               </Link>
             </>
           )}
@@ -136,21 +160,35 @@ export function PublicHeader() {
             onClick={() => scrollOrLink('how-it-works')}
             className="block px-3 py-2.5 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
           >
-            How it works
+            How It Works
           </Link>
           <Link
             to="/#features"
             onClick={() => scrollOrLink('features')}
             className="block px-3 py-2.5 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
           >
-            Platform
+            Features
+          </Link>
+          <Link
+            to="/opportunities"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2.5 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+          >
+            Career Opportunities
           </Link>
           <Link
             to="/#about"
             onClick={() => scrollOrLink('about')}
             className="block px-3 py-2.5 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
           >
-            About
+            About Us
+          </Link>
+          <Link
+            to="/contact"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2.5 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+          >
+            Contact Us
           </Link>
           <div className="pt-3 mt-2 flex flex-col gap-2 border-t" style={{ borderColor: 'var(--border-color)' }}>
             {isAuthenticated ? (

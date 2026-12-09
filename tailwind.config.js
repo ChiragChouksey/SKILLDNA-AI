@@ -13,10 +13,11 @@ export default {
         brand: {
           blue: '#172d35',
           cyan: '#52745c',
-          purple: '#8a6238',
+          purple: '#687a52',
           success: '#2f7d4f',
-          sand: '#c69a65',
-          ivory: '#f4f1e9',
+          sand: '#c5d68b',
+          emerald: '#78947c',
+          ivory: '#f5f3ed',
         },
         slate: {
           text: '#1b2430',

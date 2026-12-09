@@ -398,4 +398,40 @@ describe('SkillDNA AI Backend API & Security', () => {
     expect(newLogin.status).toBe(200);
     expect(newLogin.body.data.requiresOtp).toBe(true);
   });
+
+  it('accepts valid contact submissions and rejects invalid payloads', async () => {
+    const before = demoStore.contactSubmissions.size;
+
+    const ok = await request(app)
+      .post('/api/contact')
+      .send({
+        fullName: 'Test Inquirer',
+        email: 'inquirer@example.com',
+        subject: 'Partnership question',
+        category: 'employer',
+        message: 'We would like to discuss hiring transitioning veterans.',
+      });
+    expect(ok.status).toBe(201);
+    expect(ok.body.data.message).toContain('received');
+    expect(demoStore.contactSubmissions.size).toBe(before + 1);
+
+    const invalid = await request(app)
+      .post('/api/contact')
+      .send({ fullName: 'X', email: 'not-an-email', subject: '', category: 'bogus', message: 'hi' });
+    expect(invalid.status).toBe(400);
+
+    // Honeypot submissions return success but are not stored
+    const honeypot = await request(app)
+      .post('/api/contact')
+      .send({
+        fullName: 'Spam Bot',
+        email: 'spam@example.com',
+        subject: 'Buy now',
+        category: 'general',
+        message: 'This is automated spam content.',
+        website: 'https://spam.example',
+      });
+    expect(honeypot.status).toBe(201);
+    expect(demoStore.contactSubmissions.size).toBe(before + 1);
+  });
 });

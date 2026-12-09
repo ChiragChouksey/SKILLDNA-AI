@@ -37,7 +37,12 @@ export function maskDestination(destination: string, channel: OtpChannel): strin
   return `+${'*'.repeat(Math.max(3, digits.length - 4))}${digits.slice(-4)}`;
 }
 
-async function sendEmailOtp(to: string, code: string): Promise<{ ok: boolean; error?: string }> {
+export async function sendEmailMessage(
+  to: string,
+  subject: string,
+  text: string,
+  html: string
+): Promise<{ ok: boolean; error?: string }> {
   if (!env.resendApiKey) return { ok: false, error: 'RESEND_API_KEY not configured' };
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -47,11 +52,11 @@ async function sendEmailOtp(to: string, code: string): Promise<{ ok: boolean; er
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: env.otpFromEmail,
+        from: env.contactFromEmail || env.otpFromEmail,
         to: [to],
-        subject: 'Your SkillDNA AI sign-in code',
-        text: `Your SkillDNA AI verification code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
-        html: `<p>Your SkillDNA AI verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>It expires in 10 minutes. If you did not request this, ignore this email.</p>`,
+        subject,
+        text,
+        html,
       }),
     });
     if (!res.ok) {
@@ -62,6 +67,15 @@ async function sendEmailOtp(to: string, code: string): Promise<{ ok: boolean; er
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'Email send failed' };
   }
+}
+
+async function sendEmailOtp(to: string, code: string): Promise<{ ok: boolean; error?: string }> {
+  return sendEmailMessage(
+    to,
+    'Your SkillDNA AI sign-in code',
+    `Your SkillDNA AI verification code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
+    `<p>Your SkillDNA AI verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>It expires in 10 minutes. If you did not request this, ignore this email.</p>`
+  );
 }
 
 async function sendSmsOtp(to: string, code: string): Promise<{ ok: boolean; error?: string }> {

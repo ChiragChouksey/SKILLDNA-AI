@@ -242,6 +242,16 @@ export const adminVerifyMentorSchema = z.object({
   verificationStatus: z.enum(['pending', 'verified', 'rejected']),
 });
 
+export const contactSchema = z.object({
+  fullName: z.string().trim().min(2, 'Please enter your full name').max(120),
+  email: z.string().trim().email('Please enter a valid email address').toLowerCase(),
+  subject: z.string().trim().min(3, 'Please enter a subject').max(160),
+  category: z.enum(['veteran', 'employer', 'training_provider', 'mentor', 'organization', 'general']),
+  message: z.string().trim().min(10, 'Please write a short message (min 10 characters)').max(4000),
+  // Honeypot — real users never fill this; bots do.
+  website: z.string().max(200).optional().default(''),
+});
+
 export const adminResolveReportSchema = z.object({
   status: z.enum(['open', 'reviewed', 'resolved', 'dismissed']),
   resolutionNote: z.string().trim().max(500).default(''),

@@ -4,31 +4,32 @@
 
 /* =========================================================
    SkillDNA AI — Premium design system
-   Light: warm ivory, deep navy, forest green & muted sand
+   Light: deep charcoal, midnight navy, forest green & soft lime
    Dark: deep charcoal-navy with readable neutral text
    ========================================================= */
 
 :root {
   /* Surfaces — warm ivory & soft beige */
-  --bg-primary: #f4f1e9;
-  --bg-secondary: #e9e4d9;
+  --bg-primary: #f5f3ed;
+  --bg-secondary: #ebe8de;
   --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-hover: #ede8dc;
-  --bg-hover-strong: #e2dbc9;
+  --bg-hover: #e8e5da;
+  --bg-hover-strong: #dcd8c9;
 
-  /* Text — deep navy */
+  /* Text — deep charcoal & midnight navy */
   --text-primary: #172d35;
-  --text-secondary: #3a545c;
-  --text-muted: #63757b;
+  --text-secondary: #3a5450;
+  --text-muted: #67746d;
 
-  /* Borders — soft neutral grey */
-  --border-color: #ddd5c4;
-  --border-strong: #c8bda6;
+  /* Borders — natural grey */
+  --border-color: #d9d5c9;
+  --border-strong: #c4bfae;
 
-  /* Accent — forest green with muted sand secondary */
+  /* Accent — forest green with muted lime-olive secondary */
   --accent-primary: #52745c;
-  --accent-secondary: #8a6238;
+  --accent-secondary: #687a52;
+  --accent-lime: #c5d68b;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 9%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 28%, transparent);
@@ -51,27 +52,28 @@
   --shadow-lg: 0 18px 40px -16px rgba(20, 29, 42, 0.18);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 26%, transparent);
 
-  --scrollbar-track: #e9e4d9;
-  --scrollbar-thumb: #c3b99f;
+  --scrollbar-track: #ebe8de;
+  --scrollbar-thumb: #c0bca8;
 }
 
 .dark {
-  --bg-primary: #0f1b21;
-  --bg-secondary: #14242b;
-  --bg-card: #182a32;
-  --bg-elevated: #1d3039;
-  --bg-hover: #203641;
-  --bg-hover-strong: #28434d;
+  --bg-primary: #141a18;
+  --bg-secondary: #1a2320;
+  --bg-card: #1f2a27;
+  --bg-elevated: #243330;
+  --bg-hover: #27332e;
+  --bg-hover-strong: #2f3d37;
 
-  --text-primary: #eae6da;
-  --text-secondary: #bcc8c4;
-  --text-muted: #8a9aa0;
+  --text-primary: #ece9dd;
+  --text-secondary: #bcc5bd;
+  --text-muted: #8b978f;
 
-  --border-color: #27424c;
-  --border-strong: #35525d;
+  --border-color: #2c3833;
+  --border-strong: #3a4a43;
 
   --accent-primary: #8fae97;
-  --accent-secondary: #d9b98c;
+  --accent-secondary: #c5d68b;
+  --accent-lime: #d4e2a8;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 24%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 38%, transparent);
@@ -91,8 +93,8 @@
   --shadow-lg: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 34%, transparent);
 
-  --scrollbar-track: #0f1b21;
-  --scrollbar-thumb: #33525d;
+  --scrollbar-track: #141a18;
+  --scrollbar-thumb: #3a4a43;
 }
 
 @layer base {

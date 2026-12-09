@@ -14,6 +14,20 @@ export const authRateLimiter = rateLimit({
   },
 });
 
+export const contactRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: 'RATE_LIMITED',
+      message: 'Too many messages sent. Please wait a few minutes and try again.',
+    },
+  },
+});
+
 export const aiRateLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
   max: 30,

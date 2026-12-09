@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
+import { Reveal } from '@/components/common/Reveal';
+import { LazyVideo } from '@/components/common/LazyVideo';
 import { HeroSkillMap } from '@/components/landing/HeroSkillMap';
 import { DnaHelix } from '@/components/landing/DnaHelix';
 
@@ -96,6 +98,33 @@ const FEATURES = [
   },
 ];
 
+const FAQS = [
+  {
+    q: 'Do I need to share classified or sensitive military information?',
+    a: 'No. SkillDNA AI is designed for non-sensitive descriptions only. You describe responsibilities and experience in general civilian language — never operational details, deployment locations, or classified information. The platform actively flags sensitive terminology.',
+  },
+  {
+    q: 'How does the AI skill translation work?',
+    a: 'You provide a plain-language summary of your experience. The engine proposes civilian competencies, each with the supporting experience quoted and a confidence estimate. Every suggestion is editable — you approve, edit, or reject each one before anything enters your profile or resume.',
+  },
+  {
+    q: 'Are the career suggestions actual job listings?',
+    a: 'Career matches are suggested pathways based on your verified skills — not guaranteed vacancies. The Opportunities section lists training, certifications and employment pathways with their source and verification status clearly labelled.',
+  },
+  {
+    q: 'Who can see my information?',
+    a: 'Only you. Your profile, skills, applications and progress are private to your account. Family members and supporters never receive access unless you explicitly choose to share selected details. You can export or delete your data at any time.',
+  },
+  {
+    q: 'Is SkillDNA AI free to use?',
+    a: 'Creating an account and exploring the core workflow is free. The platform is built to support the whole transition journey — from skill mapping to resume to mentorship.',
+  },
+  {
+    q: 'What if I am not a veteran but want to help?',
+    a: 'Employers, training providers, mentors and veteran-support organisations can reach out through the Contact page. We are actively building pathways for organisations that want to hire or support transitioning talent.',
+  },
+];
+
 const TRUST_POINTS = [
   {
     icon: ShieldCheck,
@@ -167,13 +196,13 @@ export function LandingPage() {
               <h1 className="mt-5 font-display text-3xl sm:text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)]">
                 Your Service Built Skills.{' '}
                 <span style={{ color: 'var(--accent-primary)' }}>
-                  Let&apos;s Build Your Next Career.
+                  Your Next Mission Starts Here.
                 </span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
-                SkillDNA AI helps veterans turn non-sensitive military experience into verified civilian
-                competencies, realistic career pathways, and a resume you can stand behind.
+                Transform your experience into recognized civilian skills, discover meaningful
+                career opportunities, and build your next chapter with SkillDNA AI.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -282,7 +311,7 @@ export function LandingPage() {
         <section className="py-20 lg:py-24" style={{ background: 'var(--bg-secondary)' }}>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-5">
+              <Reveal className="lg:col-span-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                   The transition gap
                 </p>
@@ -294,7 +323,7 @@ export function LandingPage() {
                   day. The challenge isn&apos;t capability — it&apos;s translation. SkillDNA AI exists to close
                   that gap with honest, explainable mapping.
                 </p>
-              </div>
+              </Reveal>
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {[
                   {
@@ -309,13 +338,15 @@ export function LandingPage() {
                     title: 'A path, not a guess',
                     desc: 'Suggested career families come with reasoning, skill gaps and next steps — never promises.',
                   },
-                ].map((item) => (
-                  <div key={item.title} className="glass-card p-6">
-                    <h3 className="font-display text-[15px] font-semibold text-[var(--text-primary)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.desc}</p>
-                  </div>
+                ].map((item, i) => (
+                  <Reveal key={item.title} delay={i * 80} className="h-full">
+                    <div className="glass-card p-6 h-full">
+                      <h3 className="font-display text-[15px] font-semibold text-[var(--text-primary)]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.desc}</p>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -325,7 +356,7 @@ export function LandingPage() {
         {/* How It Works */}
         <section id="how-it-works" className="py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                 How it works
               </p>
@@ -335,11 +366,12 @@ export function LandingPage() {
               <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
                 Four guided steps, with a human decision at the centre of each one.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {HOW_IT_WORKS.map((item) => (
-                <div key={item.step} className="glass-card p-6">
+              {HOW_IT_WORKS.map((item, i) => (
+                <Reveal key={item.step} delay={i * 90} className="h-full">
+                <div className="glass-card p-6 h-full">
                   <div
                     className="w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold"
                     style={{
@@ -357,6 +389,7 @@ export function LandingPage() {
                     {item.description}
                   </p>
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -369,7 +402,7 @@ export function LandingPage() {
           style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-7">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                   Platform
@@ -384,13 +417,14 @@ export function LandingPage() {
                   summary to the final resume export.
                 </p>
               </div>
-            </div>
+            </Reveal>
 
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {FEATURES.map((feat) => {
+              {FEATURES.map((feat, i) => {
                 const Icon = feat.icon;
                 return (
-                  <div key={feat.title} className="glass-card p-6">
+                  <Reveal key={feat.title} delay={(i % 4) * 70} className="h-full">
+                  <div className="glass-card p-6 h-full">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
                       style={{
@@ -408,6 +442,7 @@ export function LandingPage() {
                       {feat.desc}
                     </p>
                   </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -417,7 +452,7 @@ export function LandingPage() {
         {/* About / Trust */}
         <section id="about" className="py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-6">
+            <Reveal className="lg:col-span-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                 Why it matters
               </p>
@@ -453,9 +488,9 @@ export function LandingPage() {
                   );
                 })}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
+            <Reveal className="lg:col-span-6" delay={120}>
               <div className="glass-card p-6">
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -534,14 +569,14 @@ export function LandingPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* Platform depth — every stage of the transition */}
         <section className="py-20 lg:py-24 border-y" style={{ borderColor: 'var(--border-color)' }}>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                 Beyond the skill map
               </p>
@@ -551,7 +586,7 @@ export function LandingPage() {
               <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
                 SkillDNA AI is not just a translator — it is a complete career-transition workspace.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="glass-card p-7">
@@ -706,10 +741,64 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* Real environments — ambient video */}
+        <section className="py-20 lg:py-24" style={{ background: 'var(--bg-secondary)' }}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                In real environments
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                The world your next chapter happens in
+              </h2>
+              <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+                Mentorship conversations, training rooms, and the meetings where careers are
+                built. Stock footage from Pexels (free license) — muted, decorative, and loaded
+                only when you scroll to it.
+              </p>
+            </Reveal>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                { src: '/videos/mentorship.mp4', title: 'Mentorship', desc: 'One-to-one guidance from people who have made the transition.' },
+                { src: '/videos/workshop.mp4', title: 'Training & certifications', desc: 'Classroom and workshop environments where new skills are built.' },
+                { src: '/videos/career-meeting.mp4', title: 'Career exploration', desc: 'The interviews and meetings where civilian careers begin.' },
+              ].map((v, i) => (
+                <Reveal key={v.src} delay={i * 90} className="h-full">
+                  <figure className="h-full flex flex-col">
+                    <LazyVideo src={v.src} label={v.title} className="aspect-video w-full" />
+                    <figcaption className="mt-3 px-1">
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{v.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{v.desc}</p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                { src: '/videos/group-meeting.mp4', title: 'Employer connections', desc: 'Teams hiring and onboarding transitioning talent.' },
+                { src: '/videos/team-laptops.mp4', title: 'Resume & profile building', desc: 'Focused work sessions — the kind your SkillDNA profile supports.' },
+              ].map((v, i) => (
+                <Reveal key={v.src} delay={i * 90} className="h-full">
+                  <figure className="h-full flex flex-col">
+                    <LazyVideo src={v.src} label={v.title} className="aspect-video w-full" />
+                    <figcaption className="mt-3 px-1">
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{v.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{v.desc}</p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Impact — clearly labelled illustrative stories */}
         <section className="py-20 lg:py-24" style={{ background: 'var(--bg-secondary)' }}>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
                 Impact
               </p>
@@ -720,7 +809,7 @@ export function LandingPage() {
                 Illustrative examples of how veterans use the platform. These are not real user
                 testimonials.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
@@ -739,10 +828,11 @@ export function LandingPage() {
                   title: 'A family that understands the journey',
                   desc: 'With explicit consent, a veteran shares selected progress milestones with a spouse or career coach, so the whole support network can encourage the transition.',
                 },
-              ].map((story) => {
+              ].map((story, i) => {
                 const Icon = story.icon;
                 return (
-                  <div key={story.title} className="glass-card p-6 flex flex-col">
+                  <Reveal key={story.title} delay={i * 90} className="h-full">
+                  <div className="glass-card p-6 flex flex-col h-full">
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center"
                       style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
@@ -759,9 +849,98 @@ export function LandingPage() {
                       Illustrative example
                     </p>
                   </div>
+                  </Reveal>
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-20 lg:py-24 border-y" style={{ borderColor: 'var(--border-color)' }}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                  FAQ
+                </p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                  Questions, answered honestly
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Still unsure about something?{' '}
+                  <Link to="/contact" className="font-medium underline" style={{ color: 'var(--accent-primary)' }}>
+                    Talk to us
+                  </Link>
+                  .
+                </p>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-8 space-y-3">
+              {FAQS.map((faq, i) => (
+                <Reveal key={faq.q} delay={i * 60}>
+                  <details
+                    className="glass-card group"
+                    style={{ background: 'var(--bg-card)' }}
+                  >
+                    <summary
+                      className="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 text-sm font-semibold text-[var(--text-primary)]"
+                    >
+                      {faq.q}
+                      <span
+                        className="text-lg leading-none transition-transform duration-200 group-open:rotate-45"
+                        style={{ color: 'var(--accent-primary)' }}
+                        aria-hidden="true"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {faq.a}
+                    </p>
+                  </details>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact CTA */}
+        <section className="py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div
+                className="rounded-2xl px-8 py-12 sm:px-12 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+                style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+              >
+                <div>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                    Questions before you begin?
+                  </h2>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                    Whether you&apos;re a veteran, an employer, a training provider or a supporter —
+                    our team reads every message and replies within one business day.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
+                    <a href="mailto:chiragchouksey0809@gmail.com" className="hover:text-[var(--text-primary)] transition-colors font-medium">
+                      chiragchouksey0809@gmail.com
+                    </a>
+                    <a href="tel:+919665267463" className="hover:text-[var(--text-primary)] transition-colors font-medium">
+                      +91 96652 67463
+                    </a>
+                  </div>
+                </div>
+                <div className="flex flex-wrap lg:justify-end gap-3">
+                  <Link to="/contact" className="btn-primary px-6 py-3 text-[15px]">
+                    Contact Us
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link to="/register" className="btn-secondary px-6 py-3 text-[15px]">
+                    Start Your Journey
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 

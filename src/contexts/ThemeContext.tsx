@@ -30,9 +30,9 @@ export const ACCENT_COLORS: AccentDefinition[] = [
     id: 'electric-blue',
     label: 'Forest',
     primary: '#52745c',
-    secondary: '#8a6238',
+    secondary: '#687a52',
     primaryDark: '#8fae97',
-    secondaryDark: '#d9b98c',
+    secondaryDark: '#c5d68b',
     glow: 'rgba(82,116,92,0.16)',
   },
   {
@@ -73,12 +73,12 @@ export const ACCENT_COLORS: AccentDefinition[] = [
   },
   {
     id: 'amber',
-    label: 'Sand',
-    primary: '#8a6238',
-    secondary: '#b08a5a',
-    primaryDark: '#d9b98c',
-    secondaryDark: '#e3c79c',
-    glow: 'rgba(138,98,56,0.16)',
+    label: 'Lime',
+    primary: '#7c8f4e',
+    secondary: '#a3b47a',
+    primaryDark: '#c5d68b',
+    secondaryDark: '#dce8b0',
+    glow: 'rgba(124,143,78,0.16)',
   },
   {
     id: 'crimson',
@@ -166,35 +166,36 @@ function applyThemeToDOM(state: ThemeState): 'dark' | 'light' {
     `color-mix(in srgb, ${primary} ${isDark ? 38 : 28}%, transparent)`
   );
   root.style.setProperty('--focus-ring', `color-mix(in srgb, ${primary} 28%, transparent)`);
+  root.style.setProperty('--accent-lime', isDark ? '#d4e2a8' : '#c5d68b');
 
   if (isDark) {
-    root.style.setProperty('--bg-primary', '#0f1b21');
-    root.style.setProperty('--bg-secondary', '#14242b');
-    root.style.setProperty('--bg-card', '#182a32');
-    root.style.setProperty('--bg-elevated', '#1d3039');
-    root.style.setProperty('--bg-hover', '#203641');
-    root.style.setProperty('--bg-hover-strong', '#28434d');
-    root.style.setProperty('--border-color', '#27424c');
-    root.style.setProperty('--border-strong', '#35525d');
-    root.style.setProperty('--text-primary', '#eae6da');
-    root.style.setProperty('--text-secondary', '#bcc8c4');
-    root.style.setProperty('--text-muted', '#8a9aa0');
-    root.style.setProperty('--scrollbar-track', '#0f1b21');
-    root.style.setProperty('--scrollbar-thumb', '#33525d');
+    root.style.setProperty('--bg-primary', '#141a18');
+    root.style.setProperty('--bg-secondary', '#1a2320');
+    root.style.setProperty('--bg-card', '#1f2a27');
+    root.style.setProperty('--bg-elevated', '#243330');
+    root.style.setProperty('--bg-hover', '#27332e');
+    root.style.setProperty('--bg-hover-strong', '#2f3d37');
+    root.style.setProperty('--border-color', '#2c3833');
+    root.style.setProperty('--border-strong', '#3a4a43');
+    root.style.setProperty('--text-primary', '#ece9dd');
+    root.style.setProperty('--text-secondary', '#bcc5bd');
+    root.style.setProperty('--text-muted', '#8b978f');
+    root.style.setProperty('--scrollbar-track', '#141a18');
+    root.style.setProperty('--scrollbar-thumb', '#3a4a43');
   } else {
-    root.style.setProperty('--bg-primary', '#f4f1e9');
-    root.style.setProperty('--bg-secondary', '#e9e4d9');
+    root.style.setProperty('--bg-primary', '#f5f3ed');
+    root.style.setProperty('--bg-secondary', '#ebe8de');
     root.style.setProperty('--bg-card', '#ffffff');
     root.style.setProperty('--bg-elevated', '#ffffff');
-    root.style.setProperty('--bg-hover', '#ede8dc');
-    root.style.setProperty('--bg-hover-strong', '#e2dbc9');
-    root.style.setProperty('--border-color', '#ddd5c4');
-    root.style.setProperty('--border-strong', '#c8bda6');
+    root.style.setProperty('--bg-hover', '#e8e5da');
+    root.style.setProperty('--bg-hover-strong', '#dcd8c9');
+    root.style.setProperty('--border-color', '#d9d5c9');
+    root.style.setProperty('--border-strong', '#c4bfae');
     root.style.setProperty('--text-primary', '#172d35');
-    root.style.setProperty('--text-secondary', '#3a545c');
-    root.style.setProperty('--text-muted', '#63757b');
-    root.style.setProperty('--scrollbar-track', '#e9e4d9');
-    root.style.setProperty('--scrollbar-thumb', '#c3b99f');
+    root.style.setProperty('--text-secondary', '#3a5450');
+    root.style.setProperty('--text-muted', '#67746d');
+    root.style.setProperty('--scrollbar-track', '#ebe8de');
+    root.style.setProperty('--scrollbar-thumb', '#c0bca8');
   }
 
   return resolved;
