@@ -259,8 +259,8 @@ const FEATURES = [
 // Balanced two-column arrangement: features 0-3 on the left,
 // 4-7 on the right, each column staggered in depth. Tighter vertical
 // spread keeps labels inside the hero frame.
-const COLUMN_Y = [-1.7, -0.57, 0.57, 1.7] as const;
-const COLUMN_Z = [-0.7, -0.28, 0.32, 0.8] as const;
+const COLUMN_Y = [-1.5, -0.5, 0.5, 1.5] as const;
+const COLUMN_Z = [-0.55, -0.18, 0.22, 0.55] as const;
 const COLUMN_X = 2.9;
 
 const NODE_POSITIONS: Array<[number, number, number]> = FEATURES.map((_, i) => {
@@ -288,8 +288,8 @@ function makeScreenTexture(index: number): THREE.CanvasTexture {
   // Background — lit display UI; kept bright enough to read as a
   // screen against the dark hero background.
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, '#38306b');
-  bg.addColorStop(1, '#1a1538');
+  bg.addColorStop(0, '#4d3f8f');
+  bg.addColorStop(1, '#2a2158');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -324,8 +324,8 @@ function makeScreenTexture(index: number): THREE.CanvasTexture {
     const x = 20 + (i % 3) * 156;
     const y = 50 + Math.floor(i / 3) * 34;
     const active = i === index;
-    ctx.fillStyle = active ? 'rgba(143,184,255,0.16)' : 'rgba(255,255,255,0.05)';
-    ctx.strokeStyle = active ? accent : 'rgba(160,150,230,0.25)';
+    ctx.fillStyle = active ? 'rgba(143,184,255,0.28)' : 'rgba(255,255,255,0.09)';
+    ctx.strokeStyle = active ? accent : 'rgba(190,180,255,0.4)';
     ctx.lineWidth = 1;
     const cw = 140;
     const ch = 30;
@@ -333,7 +333,7 @@ function makeScreenTexture(index: number): THREE.CanvasTexture {
     ctx.roundRect(x, y, cw, ch, 7);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = active ? '#dbe7ff' : 'rgba(220,216,255,0.55)';
+    ctx.fillStyle = active ? '#eef3ff' : 'rgba(230,226,255,0.8)';
     ctx.font = '600 10px Inter, system-ui, sans-serif';
     ctx.fillText(c, x + 12, y + 19);
   });
@@ -574,8 +574,8 @@ function Monitor({
   useFrame((state) => {
     if (reducedMotion.current || !groupRef.current) return;
     const t = state.clock.elapsedTime;
-    groupRef.current.position.y =
-      pos[1] + Math.sin(t * 0.8 + phase) * 0.12;
+    // Parent group already sits at pos — this is only the float offset.
+    groupRef.current.position.y = Math.sin(t * 0.8 + phase) * 0.09;
     groupRef.current.rotation.z = Math.sin(t * 0.6 + phase) * 0.035;
     groupRef.current.rotation.x = Math.cos(t * 0.5 + phase) * 0.03;
   });
@@ -638,8 +638,8 @@ function Monitor({
           <GlowSprite
             position={[0, 0, -0.12]}
             color={feature.accent}
-            scale={3.4}
-            opacity={hovered ? 0.55 : 0.34}
+            scale={2.0}
+            opacity={hovered ? 0.5 : 0.28}
           />
           {/* Accent base-light strip */}
           <mesh position={[0, -MON_H / 2 - 0.035, 0]}>
@@ -906,8 +906,8 @@ function CameraRig() {
     // plus the core, scaled down on narrow viewports.
     const aspect = size.width / Math.max(1, size.height);
     const s = Math.min(1, Math.max(0.6, aspect / 1.15));
-    const halfW = 3.95 * s;
-    const halfH = 2.8 * s;
+    const halfW = 4.2 * s;
+    const halfH = 3.4 * s;
     const fitDist = Math.max(
       halfW / (halfFovTan * aspect),
       halfH / halfFovTan
