@@ -181,19 +181,7 @@ export function LandingPage() {
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="max-w-xl">
-              <div
-                className="inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                <ShieldCheck className="w-3.5 h-3.5" style={{ color: 'var(--accent-secondary)' }} />
-                PS 08 — SecondMission
-              </div>
-
-              <h1 className="mt-5 font-display text-3xl sm:text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)]">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)]">
                 Your Service Built Skills.{' '}
                 <span style={{ color: 'var(--accent-primary)' }}>
                   Your Next Mission Starts Here.
