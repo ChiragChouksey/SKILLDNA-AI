@@ -494,7 +494,7 @@ function EnergyCore({ pal }: { pal: Palette }) {
     <group>
       {/* Glass shell */}
       <mesh>
-        <sphereGeometry args={[0.72, 48, 48]} />
+        <sphereGeometry args={[0.82, 48, 48]} />
         <meshPhysicalMaterial
           color={pal.coreGlass}
           transmission={0.82}
@@ -537,8 +537,8 @@ function EnergyCore({ pal }: { pal: Palette }) {
       </group>
 
       <CoreRings pal={pal} />
-      <GlowSprite position={[0, 0, 0]} color={pal.violet} scale={2.4} opacity={0.4} />
-      <GlowSprite position={[0, 0, 0]} color={pal.electric} scale={1.7} opacity={0.35} />
+      <GlowSprite position={[0, 0, 0]} color={pal.violet} scale={2.8} opacity={0.45} />
+      <GlowSprite position={[0, 0, 0]} color={pal.electric} scale={2.0} opacity={0.4} />
     </group>
   );
 }
@@ -728,7 +728,7 @@ function MonitorLine({
     const end = NODE_POSITIONS[index];
     const dir = new THREE.Vector3(...end).normalize();
     // Start at the core surface, end at the monitor's inner edge.
-    const start = new THREE.Vector3(dir.x * 1.15, dir.y * 1.15, dir.z * 1.15);
+    const start = new THREE.Vector3(dir.x * 1.02, dir.y * 1.02, dir.z * 1.02);
     const endV = new THREE.Vector3(end[0] * 0.82, end[1] * 0.82, end[2] * 0.82);
     const mid = start.clone().lerp(endV, 0.5);
     const chord = endV.clone().sub(start);
@@ -745,17 +745,18 @@ function MonitorLine({
 
   return (
     <>
-      {/* Connection point glow at the core */}
-      <GlowSprite
-        position={[
-          NODE_POSITIONS[index][0] * 0.16,
-          NODE_POSITIONS[index][1] * 0.16,
-          NODE_POSITIONS[index][2] * 0.16,
-        ]}
-        color={hovered ? pal.particleB : pal.electric}
-        scale={hovered ? 0.9 : 0.6}
-        opacity={hovered ? 0.6 : 0.35}
-      />
+      {/* Connection point glow where the line meets the core surface */}
+      {(() => {
+        const d = new THREE.Vector3(...NODE_POSITIONS[index]).normalize();
+        return (
+          <GlowSprite
+            position={[d.x * 1.12, d.y * 1.12, d.z * 1.12]}
+            color={hovered ? pal.particleB : pal.electric}
+            scale={hovered ? 0.9 : 0.6}
+            opacity={hovered ? 0.6 : 0.4}
+          />
+        );
+      })()}
       <Line
         points={points}
         color={hovered ? pal.particleB : pal.lineMuted}
