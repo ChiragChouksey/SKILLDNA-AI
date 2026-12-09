@@ -41,13 +41,13 @@ function isWebGLAvailable(): boolean {
  * against both the light and dark surfaces.
  */
 const CATEGORY_COLORS: Record<string, string> = {
-  Leadership: '#3f6b9c',
-  Operations: '#2f7f78',
-  Logistics: '#5b6b8a',
-  Planning: '#4b7f5e',
-  Communication: '#5a7fa6',
-  'Resource Management': '#7b6a92',
-  Technical: '#4f7d8c',
+  Leadership: '#52745c',
+  Operations: '#3a545c',
+  Logistics: '#8a6238',
+  Planning: '#5d7a5a',
+  Communication: '#6d8a94',
+  'Resource Management': '#96713f',
+  Technical: '#4f6b62',
 };
 
 interface PositionedSkill {
@@ -71,7 +71,7 @@ function SceneNodes({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const center = useMemo(() => [0, 0, 0] as [number, number, number], []);
-  const coreColor = dark ? '#5c8bbd' : '#24486e';
+  const coreColor = dark ? '#8fae97' : '#52745c';
 
   useFrame((_state, delta) => {
     if (groupRef.current) {
@@ -257,7 +257,7 @@ export function SkillDNANetwork3D({
       return {
         skill,
         position: [x, y, z],
-        color: CATEGORY_COLORS[skill.category] || '#4f7d8c',
+        color: CATEGORY_COLORS[skill.category] || '#7d9484',
       };
     });
   }, [activeSkills]);

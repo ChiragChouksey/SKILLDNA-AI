@@ -28,12 +28,12 @@ export interface AccentDefinition {
 export const ACCENT_COLORS: AccentDefinition[] = [
   {
     id: 'electric-blue',
-    label: 'Olive Drab',
-    primary: '#4a5d23',
-    secondary: '#7d9b4f',
-    primaryDark: '#a3bf66',
-    secondaryDark: '#c4d68d',
-    glow: 'rgba(74,93,35,0.16)',
+    label: 'Forest',
+    primary: '#52745c',
+    secondary: '#8a6238',
+    primaryDark: '#8fae97',
+    secondaryDark: '#d9b98c',
+    glow: 'rgba(82,116,92,0.16)',
   },
   {
     id: 'royal-purple',
@@ -73,12 +73,12 @@ export const ACCENT_COLORS: AccentDefinition[] = [
   },
   {
     id: 'amber',
-    label: 'Ochre',
-    primary: '#7a5410',
-    secondary: '#9a6b1a',
-    primaryDark: '#c9a25c',
-    secondaryDark: '#dbb877',
-    glow: 'rgba(122,84,16,0.16)',
+    label: 'Sand',
+    primary: '#8a6238',
+    secondary: '#b08a5a',
+    primaryDark: '#d9b98c',
+    secondaryDark: '#e3c79c',
+    glow: 'rgba(138,98,56,0.16)',
   },
   {
     id: 'crimson',
@@ -168,33 +168,33 @@ function applyThemeToDOM(state: ThemeState): 'dark' | 'light' {
   root.style.setProperty('--focus-ring', `color-mix(in srgb, ${primary} 28%, transparent)`);
 
   if (isDark) {
-    root.style.setProperty('--bg-primary', '#0e130b');
-    root.style.setProperty('--bg-secondary', '#141b0e');
-    root.style.setProperty('--bg-card', '#1a2314');
-    root.style.setProperty('--bg-elevated', '#1f2a18');
-    root.style.setProperty('--bg-hover', '#232e1a');
-    root.style.setProperty('--bg-hover-strong', '#2c3a22');
-    root.style.setProperty('--border-color', '#2b3720');
-    root.style.setProperty('--border-strong', '#3a4a2c');
-    root.style.setProperty('--text-primary', '#e7edd6');
-    root.style.setProperty('--text-secondary', '#c2cba9');
-    root.style.setProperty('--text-muted', '#94a078');
-    root.style.setProperty('--scrollbar-track', '#0e130b');
-    root.style.setProperty('--scrollbar-thumb', '#3d4c2a');
+    root.style.setProperty('--bg-primary', '#0f1b21');
+    root.style.setProperty('--bg-secondary', '#14242b');
+    root.style.setProperty('--bg-card', '#182a32');
+    root.style.setProperty('--bg-elevated', '#1d3039');
+    root.style.setProperty('--bg-hover', '#203641');
+    root.style.setProperty('--bg-hover-strong', '#28434d');
+    root.style.setProperty('--border-color', '#27424c');
+    root.style.setProperty('--border-strong', '#35525d');
+    root.style.setProperty('--text-primary', '#eae6da');
+    root.style.setProperty('--text-secondary', '#bcc8c4');
+    root.style.setProperty('--text-muted', '#8a9aa0');
+    root.style.setProperty('--scrollbar-track', '#0f1b21');
+    root.style.setProperty('--scrollbar-thumb', '#33525d');
   } else {
-    root.style.setProperty('--bg-primary', '#f3f5ec');
-    root.style.setProperty('--bg-secondary', '#e9edda');
+    root.style.setProperty('--bg-primary', '#f4f1e9');
+    root.style.setProperty('--bg-secondary', '#e9e4d9');
     root.style.setProperty('--bg-card', '#ffffff');
     root.style.setProperty('--bg-elevated', '#ffffff');
-    root.style.setProperty('--bg-hover', '#eef1e2');
-    root.style.setProperty('--bg-hover-strong', '#e0e5cf');
-    root.style.setProperty('--border-color', '#dde2cc');
-    root.style.setProperty('--border-strong', '#c8cfb2');
-    root.style.setProperty('--text-primary', '#1d2413');
-    root.style.setProperty('--text-secondary', '#3d472e');
-    root.style.setProperty('--text-muted', '#6d7657');
-    root.style.setProperty('--scrollbar-track', '#e7ebdb');
-    root.style.setProperty('--scrollbar-thumb', '#bfc7a4');
+    root.style.setProperty('--bg-hover', '#ede8dc');
+    root.style.setProperty('--bg-hover-strong', '#e2dbc9');
+    root.style.setProperty('--border-color', '#ddd5c4');
+    root.style.setProperty('--border-strong', '#c8bda6');
+    root.style.setProperty('--text-primary', '#172d35');
+    root.style.setProperty('--text-secondary', '#3a545c');
+    root.style.setProperty('--text-muted', '#63757b');
+    root.style.setProperty('--scrollbar-track', '#e9e4d9');
+    root.style.setProperty('--scrollbar-thumb', '#c3b99f');
   }
 
   return resolved;

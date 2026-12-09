@@ -8,6 +8,7 @@ import {
   Dna,
   FileText,
   GraduationCap,
+  HeartHandshake,
   Languages,
   LayoutDashboard,
   LogOut,
@@ -65,6 +66,7 @@ const NAV_SECTIONS = [
       { to: '/resume-builder', label: 'Resume Builder', icon: FileText },
       { to: '/mentorship', label: 'Mentorship', icon: Users },
       { to: '/opportunities', label: 'Opportunities', icon: Briefcase },
+      { to: '/family-support', label: 'Family Support', icon: HeartHandshake },
     ],
   },
   {

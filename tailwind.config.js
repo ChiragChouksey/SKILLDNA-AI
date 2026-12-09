@@ -5,16 +5,18 @@ export default {
     extend: {
       colors: {
         navy: {
-          950: '#0d131c',
-          900: '#121a25',
-          800: '#16202d',
-          700: '#1f2c3d',
+          950: '#0f1b21',
+          900: '#14242b',
+          800: '#1d3039',
+          700: '#27424c',
         },
         brand: {
-          blue: '#24486e',
-          cyan: '#2a7a73',
-          purple: '#55657c',
+          blue: '#172d35',
+          cyan: '#52745c',
+          purple: '#8a6238',
           success: '#2f7d4f',
+          sand: '#c69a65',
+          ivory: '#f4f1e9',
         },
         slate: {
           text: '#1b2430',

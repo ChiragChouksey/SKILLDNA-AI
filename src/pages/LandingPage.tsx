@@ -1,14 +1,19 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
+  BadgeCheck,
   Briefcase,
   CheckCircle2,
+  ClipboardList,
   Compass,
   Dna,
   FileText,
   GraduationCap,
+  HeartHandshake,
   Lock,
+  Route,
+  Search,
   ShieldCheck,
   Sparkles,
   Target,
@@ -18,6 +23,8 @@ import { PublicHeader } from '@/components/layout/PublicHeader';
 import { PublicFooter } from '@/components/layout/PublicFooter';
 import { HeroSkillMap } from '@/components/landing/HeroSkillMap';
 import { DnaHelix } from '@/components/landing/DnaHelix';
+
+const HeroPathway3D = lazy(() => import('@/components/landing/HeroPathway3D'));
 
 const HOW_IT_WORKS = [
   {
@@ -109,6 +116,12 @@ const TRUST_POINTS = [
 
 export function LandingPage() {
   const { hash } = useLocation();
+  const prefersReducedMotion = useMemo(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    []
+  );
 
   useEffect(() => {
     if (hash) {
@@ -152,9 +165,9 @@ export function LandingPage() {
               </div>
 
               <h1 className="mt-5 font-display text-3xl sm:text-4xl font-bold leading-[1.12] tracking-tight text-[var(--text-primary)]">
-                Your service built real skills.{' '}
+                Your Service Built Skills.{' '}
                 <span style={{ color: 'var(--accent-primary)' }}>
-                  Let&apos;s translate them into your next career.
+                  Let&apos;s Build Your Next Career.
                 </span>
               </h1>
 
@@ -165,7 +178,7 @@ export function LandingPage() {
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link to="/register" className="btn-primary px-5 py-3 text-[15px]">
-                  Get started
+                  Start Your Journey
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <button
@@ -215,15 +228,21 @@ export function LandingPage() {
                       <Dna className="w-4 h-4 text-white" />
                     </div>
                     <p className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
-                      SkillDNA helix
+                      Your transition pathway
                     </p>
                   </div>
                   <span className="text-[10px] font-medium" style={{ color: 'var(--text-muted)' }}>
                     Experience → Opportunity
                   </span>
                 </div>
-                <div className="p-4 sm:p-6" style={{ height: 230 }}>
-                  <DnaHelix className="w-full h-full" />
+                <div className="p-4 sm:p-6" style={{ height: 280 }}>
+                  {prefersReducedMotion ? (
+                    <DnaHelix className="w-full h-full" />
+                  ) : (
+                    <Suspense fallback={<DnaHelix className="w-full h-full" />}>
+                      <HeroPathway3D />
+                    </Suspense>
+                  )}
                 </div>
               </div>
 
@@ -256,6 +275,50 @@ export function LandingPage() {
             <p className="pb-5 text-[11px] text-[var(--text-muted)]">
               Illustrative figures from the fictional demo veteran profile.
             </p>
+          </div>
+        </section>
+
+        {/* The transition problem */}
+        <section className="py-20 lg:py-24" style={{ background: 'var(--bg-secondary)' }}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                  The transition gap
+                </p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                  Years of proven capability, described in a language civilian employers don&apos;t always recognise.
+                </h2>
+                <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">
+                  Service members build leadership, logistics, planning and crisis-management experience every
+                  day. The challenge isn&apos;t capability — it&apos;s translation. SkillDNA AI exists to close
+                  that gap with honest, explainable mapping.
+                </p>
+              </div>
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {[
+                  {
+                    title: 'Jargon becomes clarity',
+                    desc: 'Military terminology is translated into the plain-language competencies civilian job descriptions actually use.',
+                  },
+                  {
+                    title: 'Hidden strengths surface',
+                    desc: 'Coordination, accountability and calm under pressure become named, verifiable professional strengths.',
+                  },
+                  {
+                    title: 'A path, not a guess',
+                    desc: 'Suggested career families come with reasoning, skill gaps and next steps — never promises.',
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="glass-card p-6">
+                    <h3 className="font-display text-[15px] font-semibold text-[var(--text-primary)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -475,6 +538,233 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* Platform depth — every stage of the transition */}
+        <section className="py-20 lg:py-24 border-y" style={{ borderColor: 'var(--border-color)' }}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                Beyond the skill map
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                Every stage of the transition, in one place
+              </h2>
+              <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+                SkillDNA AI is not just a translator — it is a complete career-transition workspace.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <Search className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Career Explorer
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Search and filter career pathways by industry, skill and location. See exactly which of your
+                  verified competencies match, which are developing, and why each path is suggested.
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {['Skill-match explanations for every listing', 'Verified vs. unverified sources clearly labelled', 'Save opportunities and track applications'].map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: 'var(--success)' }} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <FileText className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Resume Studio
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  A guided builder that drafts civilian-language summaries and experience bullets strictly from
+                  information you have reviewed and approved.
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {['Live preview across multiple templates', 'PDF export when you are ready', 'Version history — nothing is overwritten silently'].map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: 'var(--success)' }} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <GraduationCap className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Training &amp; Certifications
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Skill-gap analysis feeds a personalised learning roadmap with suggested activities,
+                  durations and milestones you can actually track.
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {['Gap-based recommendations, not generic courses', 'Progress tracking per objective', 'Certification pathways clearly marked as suggestions'].map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: 'var(--success)' }} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <Users className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Mentorship Network
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Discover mentors by domain expertise and transition experience. Send structured requests
+                  with clear goals — every mentor profile is labelled by verification status.
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {['Mentor discovery by expertise and availability', 'Structured request workflow with status tracking', 'No invented endorsements — verification status is always visible'].map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: 'var(--success)' }} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <BadgeCheck className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Employer Connections
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Explore employment pathways and opportunities from sources we label honestly — verified
+                  employer programmes are distinguished from community listings.
+                </p>
+                <p className="mt-4 text-xs text-[var(--text-muted)]">
+                  We do not fabricate employer partnerships or job vacancies. Listings show their source
+                  and verification status.
+                </p>
+              </div>
+
+              <div className="glass-card p-7">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                  >
+                    <HeartHandshake className="w-[18px] h-[18px]" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    Family Support
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Transition affects the whole family. Find guidance, learning resources and community
+                  support — with visibility into a veteran&apos;s progress only ever granted explicitly.
+                </p>
+                <p className="mt-4 text-xs text-[var(--text-muted)]">
+                  Family members never receive automatic access to private veteran information.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Impact — clearly labelled illustrative stories */}
+        <section className="py-20 lg:py-24" style={{ background: 'var(--bg-secondary)' }}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-secondary)]">
+                Impact
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+                What the transition journey looks like
+              </h2>
+              <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
+                Illustrative examples of how veterans use the platform. These are not real user
+                testimonials.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  icon: Route,
+                  title: 'From service summary to mapped skills',
+                  desc: 'A transitioning service member describes twelve years of logistics coordination in plain language. SkillDNA proposes civilian competencies — each with the supporting experience quoted and a confidence estimate — for the veteran to approve, edit or reject.',
+                },
+                {
+                  icon: ClipboardList,
+                  title: 'From skill map to a working plan',
+                  desc: 'Approved competencies feed career matches, a gap analysis and a learning roadmap with milestones. The veteran builds a resume only from verified strengths and exports a clean PDF.',
+                },
+                {
+                  icon: HeartHandshake,
+                  title: 'A family that understands the journey',
+                  desc: 'With explicit consent, a veteran shares selected progress milestones with a spouse or career coach, so the whole support network can encourage the transition.',
+                },
+              ].map((story) => {
+                const Icon = story.icon;
+                return (
+                  <div key={story.title} className="glass-card p-6 flex flex-col">
+                    <div
+                      className="w-10 h-10 rounded-lg flex items-center justify-center"
+                      style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-primary)' }}
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </div>
+                    <h3 className="mt-4 font-display text-[15px] font-semibold text-[var(--text-primary)]">
+                      {story.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)] flex-1">
+                      {story.desc}
+                    </p>
+                    <p className="mt-4 text-[10px] font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                      Illustrative example
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Final CTA */}
         <section className="pb-20 lg:pb-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -494,7 +784,7 @@ export function LandingPage() {
                   <Link
                     to="/register"
                     className="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
-                    style={{ background: '#ffffff', color: '#1f3a5f' }}
+                    style={{ background: '#ffffff', color: '#172d35' }}
                   >
                     Get started free
                   </Link>

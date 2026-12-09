@@ -18,14 +18,14 @@ export function DnaHelix({ className = '' }: { className?: string }) {
       <svg viewBox="0 0 480 350" className="w-full h-full overflow-visible">
         <defs>
           <linearGradient id="helix-stroke" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#9db27a" />
-            <stop offset=".5" stopColor="#5c7034" />
-            <stop offset="1" stopColor="#b98a5e" />
+            <stop stopColor="#8fae97" />
+            <stop offset=".5" stopColor="#52745c" />
+            <stop offset="1" stopColor="#c69a65" />
           </linearGradient>
           <radialGradient id="helix-dot">
-            <stop stopColor="#eef0dc" />
-            <stop offset=".55" stopColor="#9caf72" />
-            <stop offset="1" stopColor="#4d5c33" />
+            <stop stopColor="#e9e4d9" />
+            <stop offset=".55" stopColor="#8fae97" />
+            <stop offset="1" stopColor="#3a545c" />
           </radialGradient>
         </defs>
         <g transform="rotate(26 240 175)">
@@ -46,7 +46,7 @@ export function DnaHelix({ className = '' }: { className?: string }) {
                     y1={p.y}
                     x2={points[i + 1].x}
                     y2={points[i + 1].y}
-                    stroke="#a9b78d"
+                    stroke="#7d9484"
                     strokeWidth="2.4"
                   />
                   <line
@@ -54,7 +54,7 @@ export function DnaHelix({ className = '' }: { className?: string }) {
                     y1={p.y}
                     x2={points[i + 1].x2}
                     y2={points[i + 1].y}
-                    stroke="#b28764"
+                    stroke="#b98a5e"
                     strokeWidth="2.4"
                   />
                 </>
@@ -64,20 +64,20 @@ export function DnaHelix({ className = '' }: { className?: string }) {
                 cx={p.x2}
                 cy={p.y}
                 r={6 - p.z}
-                fill={i % 4 === 0 ? '#b98a5e' : 'url(#helix-dot)'}
+                fill={i % 4 === 0 ? '#c69a65' : 'url(#helix-dot)'}
               />
             </g>
           ))}
         </g>
         <g>
-          <circle cx="96" cy="102" r="3" fill="#b98a5e" />
-          <path d="M96 102h44l25 27" stroke="#8fa06e" strokeOpacity=".5" fill="none" />
-          <text x="60" y="87" fill="#5c6b42" fontSize="10" letterSpacing="1.2">
+          <circle cx="96" cy="102" r="3" fill="#c69a65" />
+          <path d="M96 102h44l25 27" stroke="#7d9484" strokeOpacity=".5" fill="none" />
+          <text x="60" y="87" fill="#3a545c" fontSize="10" letterSpacing="1.2">
             EXPERIENCE
           </text>
-          <circle cx="362" cy="246" r="3" fill="#b98a5e" />
-          <path d="M362 246h-35l-27-27" stroke="#8fa06e" strokeOpacity=".5" fill="none" />
-          <text x="329" y="269" fill="#5c6b42" fontSize="10" letterSpacing="1.2">
+          <circle cx="362" cy="246" r="3" fill="#c69a65" />
+          <path d="M362 246h-35l-27-27" stroke="#7d9484" strokeOpacity=".5" fill="none" />
+          <text x="329" y="269" fill="#3a545c" fontSize="10" letterSpacing="1.2">
             OPPORTUNITY
           </text>
         </g>

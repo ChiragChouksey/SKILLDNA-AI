@@ -61,6 +61,9 @@ const SkillEvidencePage = lazy(() =>
 const CareerReadinessPage = lazy(() =>
   import('@/pages/CareerReadinessPage').then((m) => ({ default: m.CareerReadinessPage }))
 );
+const FamilySupportPage = lazy(() =>
+  import('@/pages/FamilySupportPage').then((m) => ({ default: m.FamilySupportPage }))
+);
 
 function PageFallback() {
   return (
@@ -102,6 +105,7 @@ export function App() {
             <Route path="/skill-translator" element={<ProtectedRoute><SkillTranslatorPage /></ProtectedRoute>} />
             <Route path="/skill-evidence" element={<ProtectedRoute><SkillEvidencePage /></ProtectedRoute>} />
             <Route path="/career-readiness" element={<ProtectedRoute><CareerReadinessPage /></ProtectedRoute>} />
+            <Route path="/family-support" element={<ProtectedRoute><FamilySupportPage /></ProtectedRoute>} />
 
             <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
             <Route path="*" element={<NotFoundPage />} />

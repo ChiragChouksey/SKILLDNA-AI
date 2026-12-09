@@ -3,32 +3,32 @@
 @tailwind utilities;
 
 /* =========================================================
-   SkillDNA AI — Enterprise design system
-   Light: warm white, navy, muted teal
+   SkillDNA AI — Premium design system
+   Light: warm ivory, deep navy, forest green & muted sand
    Dark: deep charcoal-navy with readable neutral text
    ========================================================= */
 
 :root {
-  /* Surfaces — military light-green tint */
-  --bg-primary: #f3f5ec;
-  --bg-secondary: #e9edda;
+  /* Surfaces — warm ivory & soft beige */
+  --bg-primary: #f4f1e9;
+  --bg-secondary: #e9e4d9;
   --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-hover: #eef1e2;
-  --bg-hover-strong: #e0e5cf;
+  --bg-hover: #ede8dc;
+  --bg-hover-strong: #e2dbc9;
 
-  /* Text — deep olive-slate */
-  --text-primary: #1d2413;
-  --text-secondary: #3d472e;
-  --text-muted: #6d7657;
+  /* Text — deep navy */
+  --text-primary: #172d35;
+  --text-secondary: #3a545c;
+  --text-muted: #63757b;
 
-  /* Borders */
-  --border-color: #dde2cc;
-  --border-strong: #c8cfb2;
+  /* Borders — soft neutral grey */
+  --border-color: #ddd5c4;
+  --border-strong: #c8bda6;
 
-  /* Accent (overridden by ThemeContext) — olive drab / light green */
-  --accent-primary: #4a5d23;
-  --accent-secondary: #7d9b4f;
+  /* Accent — forest green with muted sand secondary */
+  --accent-primary: #52745c;
+  --accent-secondary: #8a6238;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 9%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 28%, transparent);
@@ -51,27 +51,27 @@
   --shadow-lg: 0 18px 40px -16px rgba(20, 29, 42, 0.18);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 26%, transparent);
 
-  --scrollbar-track: #e7ebdb;
-  --scrollbar-thumb: #bfc7a4;
+  --scrollbar-track: #e9e4d9;
+  --scrollbar-thumb: #c3b99f;
 }
 
 .dark {
-  --bg-primary: #0e130b;
-  --bg-secondary: #141b0e;
-  --bg-card: #1a2314;
-  --bg-elevated: #1f2a18;
-  --bg-hover: #232e1a;
-  --bg-hover-strong: #2c3a22;
+  --bg-primary: #0f1b21;
+  --bg-secondary: #14242b;
+  --bg-card: #182a32;
+  --bg-elevated: #1d3039;
+  --bg-hover: #203641;
+  --bg-hover-strong: #28434d;
 
-  --text-primary: #e7edd6;
-  --text-secondary: #c2cba9;
-  --text-muted: #94a078;
+  --text-primary: #eae6da;
+  --text-secondary: #bcc8c4;
+  --text-muted: #8a9aa0;
 
-  --border-color: #2b3720;
-  --border-strong: #3a4a2c;
+  --border-color: #27424c;
+  --border-strong: #35525d;
 
-  --accent-primary: #a3bf66;
-  --accent-secondary: #c4d68d;
+  --accent-primary: #8fae97;
+  --accent-secondary: #d9b98c;
   --accent-soft: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   --accent-soft-strong: color-mix(in srgb, var(--accent-primary) 24%, transparent);
   --accent-border: color-mix(in srgb, var(--accent-primary) 38%, transparent);
@@ -91,8 +91,8 @@
   --shadow-lg: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
   --focus-ring: color-mix(in srgb, var(--accent-primary) 34%, transparent);
 
-  --scrollbar-track: #0e130b;
-  --scrollbar-thumb: #3d4c2a;
+  --scrollbar-track: #0f1b21;
+  --scrollbar-thumb: #33525d;
 }
 
 @layer base {
@@ -293,8 +293,8 @@
 
   /* ===== AUTH ===== */
   .auth-brand-panel {
-    background-color: #1f3a5f;
-    color: #f4f7fa;
+    background-color: #172d35;
+    color: #f4f1e9;
   }
   .dark .auth-brand-panel {
     background-color: #101a27;
