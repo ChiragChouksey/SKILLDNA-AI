@@ -19,7 +19,55 @@ const GAP = 0.36;
 
 const GOLD = '#8fb8ff';
 const LIME = '#b79cff';
+const VIOLET = '#8b5cf6';
+const ELECTRIC = '#4f7dff';
 const MUTED_LINE = '#6f76a8';
+
+/** Soft radial glow sprite — cheap stand-in for bloom on key light sources. */
+function makeGlowTexture(color: string): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, color);
+    g.addColorStop(0.25, color);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function GlowSprite({
+  position,
+  color,
+  scale = 1,
+  opacity = 0.5,
+}: {
+  position: [number, number, number];
+  color: string;
+  scale?: number;
+  opacity?: number;
+}) {
+  const texture = useMemo(() => makeGlowTexture(color), [color]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return (
+    <sprite position={position} scale={[scale, scale, 1]}>
+      <spriteMaterial
+        map={texture}
+        transparent
+        opacity={opacity}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
+    </sprite>
+  );
+}
 
 function cssVar(name: string, fallback: string): string {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -227,6 +275,17 @@ function Hemisphere({ upper }: { upper: boolean }) {
           depthWrite={false}
         />
       </mesh>
+      {/* Glowing equator edge where the two halves almost meet */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[SPHERE_R * 0.995, 0.006, 8, 96]} />
+        <meshBasicMaterial
+          color={upper ? GOLD : LIME}
+          transparent
+          opacity={0.75}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
       <PrismField upper={upper} />
     </group>
   );
@@ -349,6 +408,12 @@ function FeatureNode({ index, hovered, onHover }: FeatureNodeProps) {
           opacity={hovered ? 0.28 : 0.14}
         />
       </mesh>
+      <GlowSprite
+        position={[0, 0, 0]}
+        color={hovered ? LIME : GOLD}
+        scale={hovered ? 1.5 : 1.0}
+        opacity={hovered ? 0.55 : 0.3}
+      />
 
       {/* HTML label — real link to the matching page section */}
       <Html center zIndexRange={[30, 0]} style={{ pointerEvents: 'none' }}>
@@ -381,39 +446,49 @@ function FeatureNode({ index, hovered, onHover }: FeatureNodeProps) {
 }
 
 function FeatureLine({ index, hovered }: { index: number; hovered: boolean }) {
-  const end = NODE_POSITIONS[index];
-  const dir = new THREE.Vector3(...end).normalize();
-  const start: [number, number, number] = [dir.x * 1.72, dir.y * 1.72, dir.z * 1.72];
-  const lineEnd: [number, number, number] = [end[0] * 0.86, end[1] * 0.86, end[2] * 0.86];
+  // Fine curved connector — quadratic bezier bowed gently outward.
+  const { curve, points } = useMemo(() => {
+    const end = NODE_POSITIONS[index];
+    const dir = new THREE.Vector3(...end).normalize();
+    const start = new THREE.Vector3(dir.x * 1.72, dir.y * 1.72, dir.z * 1.72);
+    const endV = new THREE.Vector3(end[0] * 0.86, end[1] * 0.86, end[2] * 0.86);
+    const mid = start.clone().lerp(endV, 0.5);
+    const chord = endV.clone().sub(start);
+    const perp = new THREE.Vector3(-chord.y, chord.x, 0);
+    if (perp.lengthSq() > 1e-6) perp.normalize();
+    mid.addScaledVector(perp, 0.55 * (index % 2 === 0 ? 1 : -1));
+    mid.z += 0.7;
+    const c = new THREE.QuadraticBezierCurve3(start, mid, endV);
+    return {
+      curve: c,
+      points: c.getPoints(28).map((v) => [v.x, v.y, v.z] as [number, number, number]),
+    };
+  }, [index]);
 
   return (
     <>
       <Line
-        points={[start, lineEnd]}
+        points={points}
         color={hovered ? LIME : MUTED_LINE}
         transparent
         opacity={hovered ? 0.95 : 0.4}
         lineWidth={hovered ? 1.8 : 1.1}
       />
-      <LineParticles start={start} end={lineEnd} hovered={hovered} index={index} />
+      <LineParticles curve={curve} hovered={hovered} index={index} />
     </>
   );
 }
 
 function LineParticles({
-  start,
-  end,
+  curve,
   hovered,
   index,
 }: {
-  start: [number, number, number];
-  end: [number, number, number];
+  curve: THREE.QuadraticBezierCurve3;
   hovered: boolean;
   index: number;
 }) {
   const PARTICLES = 3;
-  const a = useMemo(() => new THREE.Vector3(...start), [start]);
-  const b = useMemo(() => new THREE.Vector3(...end), [end]);
   const refs = useRef<Array<THREE.Mesh | null>>([]);
   const reducedMotion = useRef(
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -427,7 +502,8 @@ function LineParticles({
     refs.current.forEach((mesh, i) => {
       if (!mesh) return;
       const p = (t * speed + index * 0.17 + i / PARTICLES) % 1;
-      tmp.lerpVectors(a, b, p);
+      curve.getPoint(p, tmp);
+      // Gentle perpendicular drift so particles feel alive, not on rails.
       tmp.y += Math.sin(p * Math.PI * 3 + i) * 0.03;
       mesh.position.copy(tmp);
       mesh.scale.setScalar(0.8 + Math.sin(p * Math.PI) * 0.5);
@@ -452,6 +528,50 @@ function LineParticles({
 }
 
 /* ------------------------------------------------------------------ */
+/* Inner energy glow — soft purple + electric-blue illumination        */
+/* ------------------------------------------------------------------ */
+
+function InnerGlow() {
+  const ref = useRef<THREE.Group>(null);
+  const reducedMotion = useRef(
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  useFrame((state) => {
+    if (reducedMotion.current || !ref.current) return;
+    const t = state.clock.elapsedTime;
+    ref.current.scale.setScalar(1 + Math.sin(t * 1.1) * 0.06);
+  });
+
+  return (
+    <group ref={ref}>
+      <mesh>
+        <sphereGeometry args={[0.98, 32, 32]} />
+        <meshBasicMaterial
+          color={VIOLET}
+          transparent
+          opacity={0.1}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.74, 32, 32]} />
+        <meshBasicMaterial
+          color={ELECTRIC}
+          transparent
+          opacity={0.13}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <GlowSprite position={[0, 0, 0]} color={VIOLET} scale={2.8} opacity={0.32} />
+      <GlowSprite position={[0, 0, 0]} color={ELECTRIC} scale={1.9} opacity={0.3} />
+    </group>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Scene                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -463,14 +583,27 @@ function ChandelierScene() {
   );
 
   const accent = cssVar('--accent-primary', '#52745c');
+  const pointer = useRef({ x: 0, y: 0 });
+
+  // Subtle pointer parallax — the scene drifts gently toward the cursor
+  // without ever depending on it.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      pointer.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointer.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (reducedMotion.current) return;
-    // Gentle floating movement for the whole installation.
+    // Gentle floating movement + subtle pointer parallax.
     if (chandelierRef.current) {
       chandelierRef.current.position.y = Math.sin(t * 0.7) * 0.07;
-      chandelierRef.current.rotation.y = Math.sin(t * 0.12) * 0.12;
+      chandelierRef.current.rotation.y = Math.sin(t * 0.12) * 0.12 + pointer.current.x * 0.14;
+      chandelierRef.current.rotation.x = pointer.current.y * 0.05;
     }
   });
 
@@ -478,12 +611,17 @@ function ChandelierScene() {
     <>
       <EnvironmentSetup />
 
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 6, 5]} intensity={0.9} color="#eef2ff" />
-      <directionalLight position={[-5, -2, -4]} intensity={0.3} color={accent} />
+      <ambientLight intensity={0.5} color="#cfc4ff" />
+      <directionalLight position={[4, 6, 5]} intensity={0.85} color="#eef2ff" />
+      <directionalLight position={[-5, -2, -4]} intensity={0.35} color={accent} />
 
-      {/* Warm golden core light in the equatorial gap */}
-      <pointLight position={[0, 0, 0]} intensity={5} distance={7} decay={2} color="#8fb8ff" />
+      {/* Deep purple ambient + electric-blue rim lighting */}
+      <pointLight position={[0, 0.5, 0]} intensity={4} distance={6} decay={2} color={VIOLET} />
+      <pointLight position={[0, -0.5, 0]} intensity={3.5} distance={6} decay={2} color={ELECTRIC} />
+      <pointLight position={[-4, 1, -3]} intensity={1.6} distance={9} decay={2} color={ELECTRIC} />
+
+      {/* Warm core replaced by cool energy core in the equatorial gap */}
+      <pointLight position={[0, 0, 0]} intensity={4} distance={7} decay={2} color="#8fb8ff" />
       <mesh>
         <sphereGeometry args={[0.16, 20, 20]} />
         <meshBasicMaterial color="#d6e6ff" />
@@ -492,6 +630,9 @@ function ChandelierScene() {
         <sphereGeometry args={[0.3, 20, 20]} />
         <meshBasicMaterial color={GOLD} transparent opacity={0.16} />
       </mesh>
+
+      {/* Purple + electric-blue energy glowing inside the sphere */}
+      <InnerGlow />
 
       <group ref={chandelierRef}>
         <Hemisphere upper />
