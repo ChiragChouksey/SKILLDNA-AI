@@ -260,7 +260,7 @@ export function LandingPage() {
                     Experience → Opportunity
                   </span>
                 </div>
-                <div className="p-3 sm:p-5" style={{ height: 400 }}>
+                <div className="p-3 sm:p-5" style={{ height: 430 }}>
                   {prefersReducedMotion ? (
                     <DnaHelix className="w-full h-full" />
                   ) : (

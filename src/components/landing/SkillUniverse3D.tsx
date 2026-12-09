@@ -257,10 +257,11 @@ const FEATURES = [
 ];
 
 // Balanced two-column arrangement: features 0-3 on the left,
-// 4-7 on the right, each column staggered in depth.
-const COLUMN_Y = [-1.95, -0.65, 0.65, 1.95] as const;
-const COLUMN_Z = [-0.75, -0.3, 0.35, 0.85] as const;
-const COLUMN_X = 3.05;
+// 4-7 on the right, each column staggered in depth. Tighter vertical
+// spread keeps labels inside the hero frame.
+const COLUMN_Y = [-1.7, -0.57, 0.57, 1.7] as const;
+const COLUMN_Z = [-0.7, -0.28, 0.32, 0.8] as const;
+const COLUMN_X = 2.9;
 
 const NODE_POSITIONS: Array<[number, number, number]> = FEATURES.map((_, i) => {
   const side = i < 4 ? -1 : 1;
@@ -545,8 +546,8 @@ function EnergyCore({ pal }: { pal: Palette }) {
 /* Floating 3D monitor                                                  */
 /* ------------------------------------------------------------------ */
 
-const MON_W = 1.42;
-const MON_H = 0.9;
+const MON_W = 1.38;
+const MON_H = 0.88;
 
 function Monitor({
   index,
@@ -652,6 +653,9 @@ function Monitor({
               backdropFilter: 'blur(6px)',
               WebkitBackdropFilter: 'blur(6px)',
               boxShadow: hovered ? '0 4px 14px rgba(0,0,0,0.12)' : 'none',
+              // Anchor edge-column labels toward the core so long names
+              // stay inside the hero frame.
+              transform: `translateX(${pos[0] < 0 ? '52%' : '-52%'})`,
             }}
           >
             {feature.label}
@@ -677,6 +681,7 @@ function Monitor({
                 maxWidth: 220,
                 whiteSpace: 'normal',
                 textAlign: 'center',
+                transform: `translateX(${pos[0] < 0 ? '40%' : '-40%'})`,
               }}
             >
               {feature.desc}
@@ -883,15 +888,15 @@ function CameraRig() {
     // plus the core, scaled down on narrow viewports.
     const aspect = size.width / Math.max(1, size.height);
     const s = Math.min(1, Math.max(0.6, aspect / 1.15));
-    const halfW = 4.05 * s;
-    const halfH = 3.0 * s;
+    const halfW = 3.95 * s;
+    const halfH = 2.8 * s;
     const fitDist = Math.max(
       halfW / (halfFovTan * aspect),
       halfH / halfFovTan
     );
 
     const targetX = Math.sin(p * Math.PI) * 0.55;
-    const targetY = 0.25 + p * 0.45;
+    const targetY = 0.15 + p * 0.4;
     const targetZ = fitDist - p * 0.6;
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.04);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.04);
