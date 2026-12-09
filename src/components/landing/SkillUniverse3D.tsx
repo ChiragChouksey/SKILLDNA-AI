@@ -70,10 +70,10 @@ function makePalette(dark: boolean): Palette {
       coreAttenuation: '#b9c8ff',
       ringMetal: '#8ea2ff',
       ringGlass: '#cfd8ff',
-      frameColor: '#2b2352',
+      frameColor: '#4a3d85',
       frameMetalness: 0.75,
       frameRoughness: 0.32,
-      bezelColor: '#171130',
+      bezelColor: '#2a2150',
       nodeAccent: '#7ea4ff',
       ambientColor: '#cfc4ff',
       ambientIntensity: 0.5,
@@ -285,10 +285,11 @@ function makeScreenTexture(index: number): THREE.CanvasTexture {
   const accent = f.accent;
   const accent2 = index % 2 === 0 ? '#b79cff' : '#8fb8ff';
 
-  // Background — dark display UI in both themes (screens emit light)
+  // Background — lit display UI; kept bright enough to read as a
+  // screen against the dark hero background.
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, '#171334');
-  bg.addColorStop(1, '#0b0820');
+  bg.addColorStop(0, '#38306b');
+  bg.addColorStop(1, '#1a1538');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -637,9 +638,19 @@ function Monitor({
           <GlowSprite
             position={[0, 0, -0.12]}
             color={feature.accent}
-            scale={2.6}
-            opacity={hovered ? 0.4 : 0.18}
+            scale={3.4}
+            opacity={hovered ? 0.55 : 0.34}
           />
+          {/* Accent base-light strip */}
+          <mesh position={[0, -MON_H / 2 - 0.035, 0]}>
+            <boxGeometry args={[MON_W * 0.45, 0.016, 0.03]} />
+            <meshBasicMaterial
+              color={feature.accent}
+              transparent
+              opacity={hovered ? 1 : 0.75}
+              toneMapped={false}
+            />
+          </mesh>
         </group>
 
         {/* Feature label + hover description */}
