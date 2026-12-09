@@ -288,6 +288,21 @@
     background-color: var(--accent-soft);
   }
 
+  /* Top-bar navigation links — uniform box model for perfect baseline alignment */
+  .nav-link {
+    @apply inline-flex items-center justify-center px-3 h-10 text-sm font-medium whitespace-nowrap transition-colors;
+    color: var(--text-secondary);
+  }
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+  .nav-link-active {
+    color: var(--accent-primary);
+  }
+  .nav-link-active:hover {
+    color: var(--accent-primary);
+  }
+
   /* ===== DIVIDERS ===== */
   .divider {
     border-color: var(--border-color);

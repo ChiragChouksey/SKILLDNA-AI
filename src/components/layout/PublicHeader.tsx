@@ -18,6 +18,8 @@ export function PublicHeader() {
     }
   };
 
+  const isActive = (path: string) => location.pathname === path;
+
   return (
     <header
       className="sticky top-0 z-40 border-b"
@@ -27,14 +29,14 @@ export function PublicHeader() {
         backdropFilter: 'blur(8px)',
       }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <BrandLogo to="/" />
 
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
-          <Link
-            to="/"
-            className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-          >
+        <nav
+          className="hidden lg:flex items-center gap-1"
+          aria-label="Primary navigation"
+        >
+          <Link to="/" className={`nav-link${isActive('/') ? ' nav-link-active' : ''}`}>
             Home
           </Link>
           {isHome ? (
@@ -42,66 +44,61 @@ export function PublicHeader() {
               <button
                 type="button"
                 onClick={() => scrollOrLink('how-it-works')}
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="nav-link"
               >
                 How It Works
               </button>
               <button
                 type="button"
                 onClick={() => scrollOrLink('features')}
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="nav-link"
               >
                 Features
               </button>
               <Link
                 to="/opportunities"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                aria-current={isActive('/opportunities') ? 'page' : undefined}
+                className={`nav-link${isActive('/opportunities') ? ' nav-link-active' : ''}`}
               >
                 Career Opportunities
               </Link>
               <button
                 type="button"
                 onClick={() => scrollOrLink('about')}
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="nav-link"
               >
                 About Us
               </button>
               <Link
                 to="/contact"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                aria-current={isActive('/contact') ? 'page' : undefined}
+                className={`nav-link${isActive('/contact') ? ' nav-link-active' : ''}`}
               >
                 Contact Us
               </Link>
             </>
           ) : (
             <>
-              <Link
-                to="/#how-it-works"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
+              <Link to="/#how-it-works" className="nav-link">
                 How It Works
               </Link>
-              <Link
-                to="/#features"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
+              <Link to="/#features" className="nav-link">
                 Features
               </Link>
               <Link
                 to="/opportunities"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                aria-current={isActive('/opportunities') ? 'page' : undefined}
+                className={`nav-link${isActive('/opportunities') ? ' nav-link-active' : ''}`}
               >
                 Career Opportunities
               </Link>
-              <Link
-                to="/#about"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
+              <Link to="/#about" className="nav-link">
                 About Us
               </Link>
               <Link
                 to="/contact"
-                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                aria-current={isActive('/contact') ? 'page' : undefined}
+                className={`nav-link${isActive('/contact') ? ' nav-link-active' : ''}`}
               >
                 Contact Us
               </Link>
@@ -109,34 +106,35 @@ export function PublicHeader() {
           )}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           {isAuthenticated ? (
-            <Link to="/dashboard" className="btn-primary">
+            <Link to="/dashboard" className="btn-primary h-10 px-4">
               Open dashboard
             </Link>
           ) : (
             <>
               <Link
                 to="/login"
-                className="px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className={`nav-link${isActive('/login') ? ' nav-link-active' : ''}`}
               >
                 Sign in
               </Link>
-              <Link to="/register" className="btn-primary">
+              <Link to="/register" className="btn-primary h-10 px-4">
                 Get started
               </Link>
             </>
           )}
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
-            className="p-2 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -145,7 +143,7 @@ export function PublicHeader() {
 
       {mobileOpen && (
         <div
-          className="md:hidden border-t px-4 py-4 space-y-1"
+          className="lg:hidden border-t px-4 py-4 space-y-1"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
         >
           <Link

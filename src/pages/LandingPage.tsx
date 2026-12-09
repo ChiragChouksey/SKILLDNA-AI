@@ -26,7 +26,7 @@ import { LazyVideo } from '@/components/common/LazyVideo';
 import { HeroSkillMap } from '@/components/landing/HeroSkillMap';
 import { DnaHelix } from '@/components/landing/DnaHelix';
 
-const HeroPathway3D = lazy(() => import('@/components/landing/HeroPathway3D'));
+const CrystalChandelier3D = lazy(() => import('@/components/landing/CrystalChandelier3D'));
 
 const HOW_IT_WORKS = [
   {
@@ -264,12 +264,12 @@ export function LandingPage() {
                     Experience → Opportunity
                   </span>
                 </div>
-                <div className="p-4 sm:p-6" style={{ height: 280 }}>
+                <div className="p-3 sm:p-5" style={{ height: 400 }}>
                   {prefersReducedMotion ? (
                     <DnaHelix className="w-full h-full" />
                   ) : (
                     <Suspense fallback={<DnaHelix className="w-full h-full" />}>
-                      <HeroPathway3D />
+                      <CrystalChandelier3D />
                     </Suspense>
                   )}
                 </div>
@@ -491,7 +491,7 @@ export function LandingPage() {
             </Reveal>
 
             <Reveal className="lg:col-span-6" delay={120}>
-              <div className="glass-card p-6">
+              <div id="skill-translation" className="glass-card p-6 scroll-mt-24">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -589,7 +589,7 @@ export function LandingPage() {
             </Reveal>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="glass-card p-7">
+              <div id="career-explorer" className="glass-card p-7 scroll-mt-24">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -615,7 +615,7 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="glass-card p-7">
+              <div id="resume-studio" className="glass-card p-7 scroll-mt-24">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -641,7 +641,7 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="glass-card p-7">
+              <div id="training" className="glass-card p-7 scroll-mt-24">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -667,7 +667,7 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="glass-card p-7">
+              <div id="mentorship" className="glass-card p-7 scroll-mt-24">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -695,7 +695,7 @@ export function LandingPage() {
             </div>
 
             <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="glass-card p-7">
+              <div id="employers" className="glass-card p-7 scroll-mt-24">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
