@@ -579,8 +579,10 @@ function Monitor({
     groupRef.current.rotation.x = Math.cos(t * 0.5 + phase) * 0.03;
   });
 
-  // Face the screen toward the core so the ecosystem reads as connected.
-  const yaw = Math.atan2(-pos[0], -pos[2]);
+  // Angle screens toward the viewer while keeping them oriented
+  // inward toward the core — guarantees every screen is readable
+  // from the front camera regardless of row depth.
+  const yaw = Math.atan2(-pos[0], 6.5 - pos[2] * 0.25);
 
   const handleActivate = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -619,12 +621,17 @@ function Monitor({
           {/* Bezel */}
           <mesh position={[0, 0, 0.002]}>
             <planeGeometry args={[MON_W - 0.1, MON_H - 0.1]} />
-            <meshStandardMaterial color={pal.bezelColor} roughness={0.5} metalness={0.3} />
+            <meshStandardMaterial
+              color={pal.bezelColor}
+              roughness={0.5}
+              metalness={0.3}
+              side={THREE.DoubleSide}
+            />
           </mesh>
           {/* Screen */}
           <mesh position={[0, 0, 0.008]}>
             <planeGeometry args={[MON_W - 0.16, MON_H - 0.16]} />
-            <meshBasicMaterial map={texture} toneMapped={false} />
+            <meshBasicMaterial map={texture} toneMapped={false} side={THREE.DoubleSide} />
           </mesh>
           {/* Screen under-glow */}
           <GlowSprite
